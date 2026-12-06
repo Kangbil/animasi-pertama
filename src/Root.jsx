@@ -56,7 +56,7 @@ export const Root = () => {
     <Composition
       id="Judul"
       component={Storytelling}
-      durationInFrames={150}
+      durationInFrames={150}.
       fps={30}
       width={720}
       height={1280}
