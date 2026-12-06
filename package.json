@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "remotion render src/index.js Judul out/video.mp4"
+    "build": "node scripts/create-bgm.js && remotion render src/index.js Judul out/video.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
