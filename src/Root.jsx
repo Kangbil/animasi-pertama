@@ -17,7 +17,7 @@ const AnimeFilm = () => {
 
   return (
     <AbsoluteFill style={{background:'#f7b17d',overflow:'hidden'}}>
-      <Audio src={staticFile('bgm.wav')} volume={0.22} />
+      <Audio src={staticFile('bgm.wav')} volume={0.8} />
       {/* Painted-looking 2D village environment built from layered shapes, not an SVG backdrop */}
       <AbsoluteFill style={{background:'linear-gradient(180deg,#53658d 0%,#9a91a0 34%,#f5ad7d 63%,#f8c18b 100%)'}} />
       <div style={{position:'absolute',top:250,left:470,width:210,height:210,borderRadius:'50%',background:'radial-gradient(circle,#fff5d4 0%,#ffd9a1 45%,rgba(255,194,137,0) 72%)'}}/>
