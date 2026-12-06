@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Composition, useCurrentFrame, interpolate} from 'remotion';
+import {AbsoluteFill, Composition, useCurrentFrame, interpolate, staticFile} from 'remotion';
 
 const clamp = {extrapolateLeft:'clamp', extrapolateRight:'clamp'};
 
@@ -46,7 +46,7 @@ const AnimeFilm = () => {
         <ellipse cx="365" cy="1120" rx="115" ry="22" fill="#17243c" opacity=".45"/>
         <g opacity={fade} transform={`translate(190 ${300 + Math.sin(f*.21)*5})`}>
           <svg x="0" y="0" width="340" height="700" viewBox={`${col*300} ${row*620} 300 620`} preserveAspectRatio="xMidYMid meet" overflow="hidden">
-            <image href="/anime_walk_sprite_sheet.png" x="0" y="0" width="1200" height="1240" />
+            <image href={staticFile("anime_walk_sprite_sheet.png")} x="0" y="0" width="1200" height="1240" />
           </svg>
         </g>
       </svg>
