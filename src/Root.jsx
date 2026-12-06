@@ -1,4 +1,3 @@
-
 import React from 'react';
 import {
   AbsoluteFill,
@@ -6,8 +5,6 @@ import {
   Sequence,
   useCurrentFrame,
   interpolate,
-  Audio,
-  staticFile,
 } from 'remotion';
 
 const AdeganPembuka = () => {
@@ -56,7 +53,7 @@ export const Root = () => {
     <Composition
       id="Judul"
       component={Storytelling}
-      durationInFrames={150}.
+      durationInFrames={150}
       fps={30}
       width={720}
       height={1280}
