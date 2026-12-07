@@ -122,6 +122,8 @@ const CarScene = () => {
   const road = f * 13;
   const trees = (f * 5.5) % 900;
   const bob = Math.sin(f * 0.22) * 2.2;
+  const approach = interpolate(f,[0,149],[0.94,1.04],clamp);
+  const approachY = interpolate(f,[0,149],[-12,24],clamp);
   const sunPulse = 0.75 + Math.sin(f * 0.035) * 0.08;
   return (
     <AbsoluteFill style={{background:'#b7d5df',overflow:'hidden'}}>
@@ -162,6 +164,7 @@ const CarScene = () => {
         </g>
         <ellipse cx="360" cy={1050+bob} rx="205" ry="38" fill="#101b22" opacity=".38" filter="url(#carShadow)"/>
         <g transform={`translate(0,${bob})`}>
+          <g transform={`translate(360 ${900+approachY}) scale(${approach}) translate(-360 -900)`}>
           {/* rear motion streaks */}
           <g stroke="#fff2cf" strokeWidth="5" strokeLinecap="round" opacity=".55">
             <path d="M105 916 L205 916"/><path d="M82 950 L180 950"/><path d="M130 984 L195 984"/>
@@ -187,6 +190,7 @@ const CarScene = () => {
             <circle cx={x} cy="1000" r="10" fill="#e3e5d9"/>
           </g>)}
           <path d="M147 1020 Q360 1040 586 1020" stroke="#442e2b" strokeWidth="8" fill="none"/>
+          </g>
         </g>
         <g fill="#fff4d6" opacity=".7"><circle cx={90+(f*7)%500} cy="1100" r="5"/><circle cx={170+(f*5)%400} cy="1140" r="4"/><circle cx={520+(f*6)%300} cy="1080" r="5"/></g>
       </svg>
