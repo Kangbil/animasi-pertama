@@ -122,8 +122,8 @@ const CarScene = () => {
   const road = f * 13;
   const trees = (f * 5.5) % 900;
   const bob = Math.sin(f * 0.22) * 2.2;
-  const approach = interpolate(f,[0,149],[0.94,1.04],clamp);
-  const approachY = interpolate(f,[0,149],[-12,24],clamp);
+  const approach = interpolate(f,[0,149],[0.86,1.14],clamp);
+  const approachY = interpolate(f,[0,149],[-25,28],clamp);
   const sunPulse = 0.75 + Math.sin(f * 0.035) * 0.08;
   return (
     <AbsoluteFill style={{background:'#b7d5df',overflow:'hidden'}}>
