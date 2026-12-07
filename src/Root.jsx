@@ -124,7 +124,7 @@ const CarScene = () => {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(54, W/H, 0.1, 180);
   const travel = frame * 0.22;
-  camera.position.set(4.1, 3.0, travel - 8.5);
+  camera.position.set(2.35, 3.0, travel - 8.5);
   camera.lookAt(0, 0.35, travel + 5.5);
 
   const addMesh = (geometry, color, x, y, z, group, rx=0, ry=0, rz=0) => {
@@ -146,7 +146,7 @@ const CarScene = () => {
     addMesh(new THREE.BoxGeometry(0.16,0.025,3.8), "#fff0c7", 0,-0.045,z,world);
   }
   for(let i=0;i<10;i++){
-    const z=travel+3+i*10;
+    const z=-15+i*15;
     for(const side of [-1,1]){
       const x=side*(6.5+(i%3)*0.8);
       addMesh(new THREE.CylinderGeometry(0.16,0.22,2.2,7), "#75563e", x,0.85,z,world);
