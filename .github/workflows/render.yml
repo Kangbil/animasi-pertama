@@ -82,5 +82,6 @@ jobs:
           path: |
             dist/
             out/orang.mp4
+            out/warung-story.mp4
             out/generated/
             out/hyperframes/
