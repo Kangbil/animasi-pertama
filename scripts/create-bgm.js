@@ -1,6 +1,6 @@
 // Creates a short original, instrumental ambient cue for the demo render.
-const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
 const sampleRate = 22050;
 const seconds = 10;
 const samples = sampleRate * seconds;
