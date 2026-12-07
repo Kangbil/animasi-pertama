@@ -90,7 +90,7 @@ export const WarungStory=()=>{
   const chapter=240;
   const idx=Math.min(9,Math.floor(Math.max(0,frame-intro)/chapter));
   return <AbsoluteFill style={{background:'#172b32'}}>
-    <Audio src={staticFile('bgm.wav')} volume={0.22}/>
+    <Audio src={staticFile('bgm.wav')} volume={0.22} loop/>
     <Sequence from={0} durationInFrames={intro}>
       <OffthreadVideo src={staticFile('hyperframes-warung.mp4')} muted/>
     </Sequence>
