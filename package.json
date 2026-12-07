@@ -1,14 +1,22 @@
 {
-  "name": "animasi-pertama",
-  "version": "1.0.0",
+  "name": "animasi-pertama-studio",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "node scripts/create-bgm.js && remotion render src/index.js Mobil out/video.mp4"
+    "dev": "vite --host 0.0.0.0",
+    "build:studio": "vite build",
+    "render:video": "node scripts/create-bgm.js && remotion render src/index.js Mobil out/video.mp4",
+    "build": "npm run build:studio && npm run render:video"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7",
+    "three": "^0.171.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.0"
-  }
+  },
+  "devDependencies": {}
 }
