@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=720, height=1280" />
+  <title>Ruang Animasi — Navy Teal</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root {
+      --navy: #101b2b;
+      --navy-deep: #08121f;
+      --teal: #38b6a4;
+      --teal-soft: #8ad9ca;
+      --cream: #f2eadb;
+      --muted: #9eafaF;
+      --gold: #e5bd79;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; width: 720px; height: 1280px; overflow: hidden;
+      background: var(--navy-deep); color: var(--cream);
+      font-family: Inter, Arial, sans-serif;
+    }
+    #root {
+      position: relative; width: 720px; height: 1280px; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 37%, rgba(30,119,115,.28), transparent 46%),
+        linear-gradient(160deg, #17283a 0%, #101b2b 52%, #08121f 100%);
+    }
+    .grain {
+      position: absolute; inset: 0; opacity: .12; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,.7) .55px, transparent .7px);
+      background-size: 5px 5px;
+    }
+    .top-rule {
+      position: absolute; left: 62px; top: 78px; width: 596px; height: 1px;
+      background: rgba(138,217,202,.28);
+    }
+    .eyebrow {
+      position: absolute; top: 104px; left: 62px; color: var(--teal-soft);
+      font: 500 16px/1.2 "Courier New", monospace; letter-spacing: 4px;
+    }
+    .orbital {
+      position: absolute; width: 390px; height: 390px; border: 1px solid rgba(91,203,185,.25);
+      border-radius: 50%; left: 165px; top: 265px;
+    }
+    .orbital-inner {
+      position: absolute; width: 270px; height: 270px; border: 1px solid rgba(91,203,185,.23);
+      border-radius: 50%; left: 225px; top: 325px;
+    }
+    .sun {
+      position: absolute; width: 170px; height: 170px; border-radius: 50%;
+      left: 275px; top: 375px;
+      background: radial-gradient(circle at 35% 30%, #b1eee0 0%, #4bc2ad 38%, #177d7a 100%);
+      box-shadow: 0 0 90px rgba(56,182,164,.24), 0 0 180px rgba(56,182,164,.12);
+    }
+    .horizon {
+      position: absolute; left: 0; right: 0; bottom: 315px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(138,217,202,.42), transparent);
+    }
+    .headline {
+      position: absolute; left: 62px; right: 62px; top: 690px;
+      font-size: 62px; line-height: .98; letter-spacing: -3px; font-weight: 800;
+      text-align: left; color: var(--cream);
+    }
+    .headline span { display: block; }
+    .headline .accent { color: var(--teal-soft); }
+    .accent-line {
+      position: absolute; left: 64px; top: 850px; width: 0; height: 5px;
+      background: var(--gold); border-radius: 8px;
+    }
+    .subline {
+      position: absolute; left: 64px; top: 892px; width: 540px;
+      color: #b9c7c3; font-size: 22px; line-height: 1.55; letter-spacing: .1px;
+    }
+    .footer {
+      position: absolute; left: 64px; right: 64px; bottom: 82px;
+      display: flex; justify-content: space-between; align-items: center;
+      color: rgba(185,199,195,.62); font: 13px "Courier New", monospace; letter-spacing: 2px;
+    }
+    .footer-mark { color: var(--teal-soft); }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="720" data-height="1280">
+    <div class="grain"></div>
+    <div class="top-rule"></div>
+    <div id="eyebrow" class="eyebrow clip" data-start="0" data-duration="5" data-track-index="1">RUANG ANIMASI / VISUAL TEST</div>
+    <div id="orbital" class="orbital clip" data-start="0" data-duration="5" data-track-index="0"></div>
+    <div id="orbital-inner" class="orbital-inner clip" data-start="0" data-duration="5" data-track-index="0"></div>
+    <div id="sun" class="sun clip" data-start="0" data-duration="5" data-track-index="0"></div>
+    <div class="horizon"></div>
+    <h1 id="headline" class="headline clip" data-start="0" data-duration="5" data-track-index="2">
+      <span>SETIAP CERITA</span>
+      <span class="accent">PUNYA CAHAYA.</span>
+    </h1>
+    <div id="accent-line" class="accent-line clip" data-start="0" data-duration="5" data-track-index="2"></div>
+    <p id="subline" class="subline clip" data-start="0" data-duration="5" data-track-index="2">Dari satu ide sederhana, kita bangun dunia yang terasa hidup.</p>
+    <div id="footer" class="footer clip" data-start="0" data-duration="5" data-track-index="3">
+      <span class="footer-mark">NAVY / TEAL</span><span>720 × 1280 · 30 FPS</span>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#eyebrow", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.15);
+    tl.fromTo("#orbital", { opacity: 0, scale: 0.78, rotation: -18 }, { opacity: 1, scale: 1, rotation: 0, duration: 1.15, ease: "power3.out" }, 0.2);
+    tl.fromTo("#orbital-inner", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, 0.42);
+    tl.fromTo("#sun", { opacity: 0, scale: 0.25 }, { opacity: 1, scale: 1, duration: 1.05, ease: "back.out(1.7)" }, 0.55);
+    tl.fromTo("#headline", { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 1.45);
+    tl.to("#accent-line", { width: 190, duration: 0.65, ease: "power2.inOut" }, 2.05);
+    tl.fromTo("#subline", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 2.45);
+    tl.fromTo("#footer", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 3.35);
+    tl.to("#sun", { scale: 1.045, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.1);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>
