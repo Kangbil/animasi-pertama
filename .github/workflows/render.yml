@@ -34,5 +34,5 @@ jobs:
           name: animation-studio-and-video
           path: |
             dist/
-            out/video.mp4
+            out/orang.mp4
             out/generated/
