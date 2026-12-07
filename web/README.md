@@ -1,21 +1,50 @@
 # Studio Animasi AI
 
-Web app terpisah untuk mengirim instruksi ke workflow Gemini yang sudah ada di repository.
+Web app terpisah untuk mengirim instruksi ke workflow Gemini Assistant dan menjalankan render video yang sudah ada di repository.
 
-## Deploy ke Vercel
+## Target hosting: Cloudflare Workers
 
-1. Import repository `Kangbil/animasi-pertama` ke Vercel.
-2. Pilih branch `web-studio`.
-3. Atur **Root Directory** menjadi `web`.
-4. Framework preset: Next.js.
-5. Tambahkan Environment Variables berikut (server-side, jangan gunakan awalan NEXT_PUBLIC_):
-   - `GITHUB_TOKEN`: GitHub fine-grained PAT untuk repository ini, dengan **Actions: Read and write**. Berikan akses hanya ke repository ini.
-   - `STUDIO_PASSWORD`: kata sandi pribadi untuk membuka studio.
-   - `STUDIO_SESSION_SECRET`: string acak panjang untuk menandatangani sesi.
-6. Deploy.
+Aplikasi menggunakan Next.js API routes, sehingga deploy sebagai **Cloudflare Worker melalui OpenNext** (bukan Cloudflare Pages static export).
 
-Gemini API key tetap berada di GitHub Actions Secrets seperti pengaturan workflow yang sudah ada. Jangan masukkan Gemini API key ke browser atau ke variabel NEXT_PUBLIC.
+### Persiapan Cloudflare
+
+1. Masuk atau buat akun di https://dash.cloudflare.com/
+2. Buka **Workers & Pages** dan pastikan akun sudah aktif.
+3. Deploy dari komputer dengan Wrangler, dari folder `web`:
+   ```bash
+   npm install
+   npx wrangler login
+   npm run deploy
+   ```
+   Perintah login akan membuka proses otorisasi Cloudflare. Setelah berhasil, perintah deploy akan membuat Worker bernama `animasi-studio-web`.
+
+### Secrets yang wajib dipasang
+
+Atur secrets di Worker `animasi-studio-web` melalui Cloudflare Dashboard (Workers & Pages → animasi-studio-web → Settings → Variables and Secrets), atau gunakan Wrangler:
+
+```bash
+npx wrangler secret put GITHUB_TOKEN
+npx wrangler secret put STUDIO_PASSWORD
+npx wrangler secret put STUDIO_SESSION_SECRET
+```
+
+- `GITHUB_TOKEN`: GitHub fine-grained personal access token, dibatasi hanya ke repository `Kangbil/animasi-pertama`, dengan **Actions: Read and write**.
+- `STUDIO_PASSWORD`: kata sandi pribadi untuk membuka studio.
+- `STUDIO_SESSION_SECRET`: string acak panjang untuk menandatangani sesi.
+
+Jangan kirim atau menaruh nilai rahasia tersebut di kode, chat, atau variabel `NEXT_PUBLIC_*`.
+
+Gemini API key tetap berada di GitHub Actions Secrets sebagai `GEMINI_API_KEY`; tidak perlu dimasukkan ke Cloudflare atau browser.
+
+## Repository dan branch
+
+- Repository: `Kangbil/animasi-pertama`
+- Branch aplikasi web: `web-studio`
+- Folder aplikasi: `web`
+- Worker: `animasi-studio-web`
+
+Aplikasi web memicu workflow Gemini Assistant dan Render video yang sudah ada pada branch `main`. Kode aplikasi web tetap terpisah di branch `web-studio`, sehingga proyek Remotion yang lama tidak ditimpa.
 
 ## Catatan
 
-Aplikasi ini hanya memicu workflow Gemini Assistant yang sudah ada pada branch `main`. Render video tetap mengikuti workflow Render video yang ada. Hosting gratis dan GitHub Actions memiliki batas kuota; tidak ada layanan berbayar yang perlu diaktifkan untuk tahap awal.
+Build Next.js dan Cloudflare Worker telah lulus di GitHub Actions. **Deploy publik belum dilakukan** karena memerlukan otorisasi akun Cloudflare. Hosting dan GitHub Actions memiliki batas kuota paket gratis; penggunaan berbayar tidak perlu diaktifkan untuk persiapan awal.
