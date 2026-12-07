@@ -1,0 +1,41 @@
+name: Gemini Assistant
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Instruksi untuk Gemini"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  gemini:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Run Gemini CLI
+        uses: google-github-actions/run-gemini-cli@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          prompt: |-
+            Kamu adalah asisten pengembang untuk repository animasi Remotion ini.
+            Baca struktur proyek, package.json, file Remotion, dan Agent Skills di .agents/skills/.
+            Patuhi instruksi skill Remotion yang relevan.
+            Kerjakan permintaan berikut dengan hati-hati:
+            ${{ inputs.task }}
+
+            Utamakan animasi 2D yang hidup dan sinematik, bukan karakter SVG sederhana yang terlihat seperti stiker.
+            Jangan menghapus fitur yang sudah ada tanpa alasan. Jalankan pemeriksaan/build yang sesuai.
+            Jika ada perubahan, jelaskan file yang diubah dan hasil pemeriksaannya.
