@@ -118,8 +118,8 @@ const FarmerScene = () => {
 
 const CarScene = () => {
   const f = useCurrentFrame();
-  const wheel = f * 18;
-  const road = (f * 13) % 260;
+  const wheel = f * 13;
+  const road = f * 13;
   const trees = (f * 5.5) % 900;
   const bob = Math.sin(f * 0.22) * 2.2;
   const sunPulse = 0.75 + Math.sin(f * 0.035) * 0.08;
@@ -146,7 +146,7 @@ const CarScene = () => {
         <path d="M0 870 L720 870 L720 1280 L0 1280Z" fill="url(#roadGrad)"/>
         <path d="M0 870 L720 870" stroke="#e7d6a1" strokeWidth="18"/>
         <g opacity=".9" fill="none" stroke="#f4e7bd" strokeWidth="13" strokeLinecap="round">
-          {Array.from({length:7},(_,i)=><path key={i} d={`M360 ${900+i*160+road} l0 72`}/>)}
+          {Array.from({length:4},(_,i)=>{const y=890+((i*120+road)%480);return <path key={i} d={`M360 ${y} l0 72`}/>;})}
         </g>
         <g>
           {Array.from({length:9},(_,i)=>{
@@ -199,6 +199,6 @@ const CarScene = () => {
 export const Root = () => (
   <>
     <Composition id="Judul" component={FarmerScene} durationInFrames={300} fps={30} width={720} height={1280}/>
-    <Composition id="Mobil" component={CarScene} durationInFrames={300} fps={30} width={720} height={1280}/>
+    <Composition id="Mobil" component={CarScene} durationInFrames={150} fps={30} width={720} height={1280}/>
   </>
 );
