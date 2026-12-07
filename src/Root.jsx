@@ -275,31 +275,33 @@ const HumanScene = () => {
     mesh.scale.y=d.length();
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
   };
-  const phase=frame/30*Math.PI*2*0.85;
-  const bob=Math.abs(Math.sin(phase*2))*0.035;
+  // Even, planted walking cycle: short stride, lifted swing foot, soft body bounce.
+  const phase=frame/30*Math.PI*2*0.72;
+  const bob=(0.5-0.5*Math.cos(phase*2))*0.025;
   person.position.y=bob;
-  torso.rotation.z=Math.sin(phase)*0.035;
-  head.position.y=2.79+bob*0.3;
-  // Alternating legs; opposite arm swing keeps the gait balanced.
-  const footData=[];
+  torso.rotation.z=Math.sin(phase)*0.018;
+  head.position.y=2.79;
+  // Legs alternate; the opposite arm moves forward naturally.
   for(let i=0;i<2;i++){
     const s=i===0?1:-1;
-    const leg=Math.sin(phase+s*Math.PI);
-    const lift=Math.max(0,Math.cos(phase+s*Math.PI))*0.22;
+    const p=phase+(i===0?0:Math.PI);
+    const stride=Math.sin(p);
+    const swingFoot=Math.max(0,Math.cos(p));
+    const lift=swingFoot*0.14;
     const hip=[s*0.18,1.27,0];
-    const knee=[s*0.20+leg*0.10,0.72+lift*0.18,leg*0.05];
-    const ankle=[s*0.20+leg*0.25,0.19+lift,leg*0.16];
+    const knee=[s*0.20+stride*0.075,0.72+lift*0.10,0.015+Math.abs(stride)*0.025];
+    const ankle=[s*0.20+stride*0.17,0.17+lift,0.10];
     placeSegment(thighs[i],hip,knee);
     placeSegment(shins[i],knee,ankle);
     joints[i].position.set(...knee);
     joints[i+2].position.set(...ankle);
-    shoes[i].position.set(ankle[0]+leg*0.025,ankle[1]-0.08,ankle[2]+0.11);
-    shoes[i].rotation.y=leg*0.08;
-    footData.push({leg,lift});
-    const armSwing=-leg*0.34;
+    shoes[i].position.set(ankle[0]+stride*0.012,ankle[1]-0.075,ankle[2]+0.105);
+    shoes[i].rotation.x=-lift*0.7;
+    shoes[i].rotation.y=0;
+    const armSwing=-stride*0.22;
     const shoulder=[s*0.37,2.24,0];
-    const elbow=[s*0.48+armSwing*0.55,1.83,0.03];
-    const hand=[s*0.48+armSwing,1.48,0.08];
+    const elbow=[s*0.47+armSwing*0.42,1.86,0.015];
+    const hand=[s*0.48+armSwing,1.56,0.04];
     placeSegment(upperArms[i],shoulder,elbow);
     placeSegment(foreArms[i],elbow,hand);
     joints[i+4].position.set(...elbow);
