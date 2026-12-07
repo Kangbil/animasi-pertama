@@ -15,19 +15,19 @@ const captions=[
   'Menurut kalian, warung apa yang pernah kalian tolong kayak gini?\\nCoba komen.'
 ];
 
-const Mother=({x=0,cry=false,smile=false,scale=1})=><g transform={`translate(${x} 0) scale(${scale})`}>
+const Mother=({x=0,cry=false,smile=false,scale=1})=>{const f=useCurrentFrame();const bob=Math.sin(f*.075)*2.5;const arm=Math.sin(f*.055)*1.8;return <g transform={`translate(${x} ${bob}) scale(${scale})`}>
   <ellipse cx="0" cy="965" rx="80" ry="15" fill="#49392f" opacity=".22"/>
   <path d="M-54 690 Q-82 735 -74 890 L-95 960 Q0 1000 95 960 L72 880 Q85 740 52 690Z" fill="#8b6254" stroke="#69483f" strokeWidth="7"/>
-  <path d="M-42 720 Q-90 790 -93 850 L-66 870 L-26 800 M42 720 Q85 790 90 850 L65 870 L25 800" fill="none" stroke="#c58b69" strokeWidth="27" strokeLinecap="round"/>
+  <g transform={`rotate(${arm} 0 730)`}><path d="M-42 720 Q-90 790 -93 850 L-66 870 L-26 800 M42 720 Q85 790 90 850 L65 870 L25 800" fill="none" stroke="#c58b69" strokeWidth="27" strokeLinecap="round"/></g>
   <path d="M-57 670 Q-80 610 -48 530 Q-30 480 0 480 Q48 480 61 540 Q80 620 54 690Z" fill="#eee0c5" stroke="#9a8064" strokeWidth="7"/>
   <ellipse cx="0" cy="560" rx="56" ry="68" fill="#d99d77" stroke="#9b684f" strokeWidth="6"/>
   <path d="M-61 555 Q-60 460 0 458 Q63 458 62 560 Q30 520 0 520 Q-30 520 -61 555Z" fill="#f0e5d0" stroke="#a58b6f" strokeWidth="7"/>
   <path d="M-28 560 Q-18 568 -9 560 M12 560 Q22 568 31 560" stroke="#49372f" strokeWidth="6" strokeLinecap="round" fill="none"/>
   <path d={smile?'M-18 594 Q0 615 20 594':'M-16 605 Q0 595 16 605'} stroke="#8b4f48" strokeWidth="5" fill="none" strokeLinecap="round"/>
   {cry&&<g fill="#8dc4d1"><path d="M-27 570 Q-40 594 -27 600 Q-14 594 -27 570Z"/><path d="M27 570 Q14 594 27 600 Q40 594 27 570Z"/></g>}
-</g>;
+</g>;};
 
-const Child=({x=0,y=0,scale=1,shirt='#477f9b'})=><g transform={`translate(${x} ${y}) scale(${scale})`}>
+const Child=({x=0,y=0,scale=1,shirt='#477f9b'})=>{const f=useCurrentFrame();const bob=Math.sin(f*.14)*4;const step=Math.sin(f*.075)*3;return <g transform={`translate(${x+step} ${y+bob}) scale(${scale})`}>
   <ellipse cx="0" cy="940" rx="34" ry="9" fill="#49392f" opacity=".2"/>
   <path d="M-24 790 L-31 900 L-14 930 L-3 850 L8 930 L27 920 L22 790Z" fill="#465367" stroke="#293c4b" strokeWidth="5"/>
   <path d="M-32 700 Q-47 735 -32 815 L32 815 Q48 740 30 700Z" fill={shirt} stroke="#344c5a" strokeWidth="6"/>
@@ -36,7 +36,7 @@ const Child=({x=0,y=0,scale=1,shirt='#477f9b'})=><g transform={`translate(${x} $
   <path d="M-39 645 Q-33 595 4 605 Q37 602 40 648 Q15 628 -3 633 Q-20 640 -39 645Z" fill="#302a28"/>
   <circle cx="-13" cy="654" r="4" fill="#2e2926"/><circle cx="13" cy="654" r="4" fill="#2e2926"/>
   <path d="M-11 675 Q0 686 12 675" stroke="#884c43" strokeWidth="4" fill="none" strokeLinecap="round"/>
-</g>;
+</g>;};
 
 const ShopBackground=({busy=false})=><svg viewBox="0 0 720 1280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
   <defs><linearGradient id="skyshop" x2="0" y2="1"><stop stopColor="#9fc8c0"/><stop offset="1" stopColor="#f0d1a4"/></linearGradient></defs>
