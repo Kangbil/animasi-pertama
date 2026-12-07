@@ -1,4 +1,5 @@
 import React from 'react';
+import {WarungStory} from './WarungStory.jsx';
 import * as THREE from 'three';
 import {AbsoluteFill, Composition, useCurrentFrame, interpolate, staticFile, Audio} from 'remotion';
 
@@ -349,5 +350,6 @@ export const Root = () => (
     <Composition id="Judul" component={FarmerScene} durationInFrames={300} fps={30} width={720} height={1280}/>
     <Composition id="Mobil" component={CarScene} durationInFrames={150} fps={30} width={720} height={1280}/>
     <Composition id="Orang" component={HumanScene} durationInFrames={150} fps={30} width={720} height={1280}/>
+    <Composition id="WarungStory" component={WarungStory} durationInFrames={2580} fps={30} width={720} height={1280}/>
   </>
 );
