@@ -1,0 +1,44 @@
+name: Deploy studio to Cloudflare
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout web-studio
+        uses: actions/checkout@v4
+        with:
+          ref: web-studio
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Deploy Cloudflare Worker
+        run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Configure Worker secrets
+        shell: bash
+        run: |
+          printf '%s' "$STUDIO_GITHUB_TOKEN" | npx wrangler secret put GITHUB_TOKEN
+          printf '%s' "$STUDIO_PASSWORD" | npx wrangler secret put STUDIO_PASSWORD
+          printf '%s' "$STUDIO_SESSION_SECRET" | npx wrangler secret put STUDIO_SESSION_SECRET
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STUDIO_GITHUB_TOKEN: ${{ secrets.STUDIO_GITHUB_TOKEN }}
+          STUDIO_PASSWORD: ${{ secrets.STUDIO_PASSWORD }}
+          STUDIO_SESSION_SECRET: ${{ secrets.STUDIO_SESSION_SECRET }}
