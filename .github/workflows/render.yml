@@ -10,6 +10,7 @@ on:
       - 'studio/**'
       - 'public/**'
       - 'package.json'
+      - 'vite.config.js'
       - '.github/workflows/render.yml'
 
 jobs:
