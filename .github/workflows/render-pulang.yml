@@ -2,6 +2,11 @@ name: Render Pulang Story Motion Graphics
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'hyperframes/pulang/**'
+      - '.github/workflows/render-pulang.yml'
 
 jobs:
   render-pulang:
