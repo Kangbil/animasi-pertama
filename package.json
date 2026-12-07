@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build:studio": "vite build",
-    "render:video": "node scripts/create-bgm.js && remotion render src/index.js Mobil out/video.mp4",
+    "render:video": "node scripts/create-bgm.js && remotion render src/index.js Orang out/orang.mp4",
     "build": "npm run build:studio && npm run render:video"
   },
   "dependencies": {
