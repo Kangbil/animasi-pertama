@@ -49,6 +49,24 @@
 .door:after{content:"";position:absolute;right:18px;top:180px;width:13px;height:13px;border-radius:50%;background:#d5b47c}
 .food{position:absolute;left:50%;bottom:125px;transform:translateX(-50%);width:330px;height:95px;border-radius:50%;background:#e8ddc6;box-shadow:0 14px 0 #8d7358}
 .food:after{content:"";position:absolute;inset:15px 25px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#d7a56d,#9e6847 65%,#684936)}
+
+/* Composition fixes: give nested scene props a real full-canvas coordinate space. */
+#home7,#food8,#steam8{inset:0;width:100%;height:100%;pointer-events:none}
+#home7 .home{z-index:2}
+#home7 .door{z-index:3}
+#food8 .food{z-index:4}
+#steam8{z-index:5}
+#s7 .bg{background:linear-gradient(180deg,#263e4c 0%,#b68e68 62%,#5b4436 100%)}
+#s7 .home{background:linear-gradient(90deg,#c5a17a,#e0c19a 48%,#b58d68);box-shadow:0 35px 90px #0009}
+#s7 .home:after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:repeating-linear-gradient(90deg,#9b7b5b 0 4px,transparent 4px 100px);opacity:.35}
+#s8 .food{filter:drop-shadow(0 14px 18px #0008)}
+#s8 .food:before{content:"";position:absolute;left:45px;right:45px;top:18px;height:38px;border-radius:50%;background:radial-gradient(ellipse,#f0d6a3,#9d704b 75%);z-index:1}
+#s8 .food:after{z-index:2}
+#s8 .bg:after{content:"";position:absolute;left:8%;right:8%;bottom:23%;height:1px;background:#f0d5aa55;box-shadow:0 0 45px 15px #e6b97822}
+#s2 .city{background:linear-gradient(180deg,#263d4a,#101e2a 70%,#080f18)}
+#s2 .building:after{content:"";position:absolute;inset:16px 12px;background:repeating-linear-gradient(180deg,#e2c18a44 0 7px,transparent 7px 34px);opacity:.42}
+#s2 .card{background:linear-gradient(135deg,#203746f2,#0d1c2bf2);border-color:#9bd9cc88}
+
 </style>
 </head>
 <body>
