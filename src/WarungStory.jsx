@@ -3,16 +3,16 @@ import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, 
 
 const clamp={extrapolateLeft:'clamp',extrapolateRight:'clamp'};
 const captions=[
-  'Warung ini, dulu hampir tutup.\nTiap hari yang datang cuma dua orang.',
-  'Pemiliknya, seorang ibu tua, sudah mau menyerah.\nUangnya hanya cukup untuk tiga hari lagi.',
-  'Di hari ketiga, seorang anak kecil datang.\nIa membeli satu gorengan.',
-  '“Bu, gorengannya enak banget.\nBesok saya ajak teman-teman saya, ya.”',
-  'Besoknya, anak itu datang membawa lima temannya.\nHari berikutnya, mereka datang bersama teman-teman lain.',
-  'Kabar tentang gorengan itu menyebar.\nWarung kecil itu mulai ramai.',
-  'Sebulan kemudian, antreannya sampai ke jalan.\nIbu itu tak kuasa menahan air mata.',
-  '“Ternyata rezeki bukan selalu datang dari tempat ramai,\ntapi dari satu orang kecil yang tulus bilang enak.”',
-  'Kalau hari ini usahamu masih sepi, jangan tutup dulu.\nSiapa tahu besok, satu orang itu datang.',
-  'Warung apa yang pernah kalian bantu seperti ini?\nCeritakan di kolom komentar.'
+  'Warung ini, dulu hampir tutup.\\nTiap hari yang datang cuma 2 orang, kadang malah gak ada sama sekali.',
+  'Pemiliknya, seorang ibu tua, udah mau nyerah.\\nUdah dihitung, uangnya tinggal cukup buat 3 hari lagi.',
+  'Tapi di hari ke-3, ada 1 hal aneh yang terjadi.\\nSeorang anak kecil datang, beli 1 gorengan, terus bilang,',
+  '“Bu, gorengannya enak banget.\\nBesok saya ajak temen-temen saya, ya.”',
+  'Besoknya, anak itu datang bawa 5 temennya.\\nLusanya, 5 temen itu bawa temen-temennya lagi.',
+  'Sebulan kemudian, warung yang dulu sepi itu,\\nsekarang antriannya sampai ke jalan.',
+  'Ibu itu sampai nangis. Dia bilang,',
+  '“Ternyata rezeki itu bukan datang dari tempat yang ramai,\\ntapi dari 1 orang kecil yang tulus bilang enak.”',
+  'Jadi kalau hari ini usahamu masih sepi, jangan tutup dulu.\\nSiapa tau besok, 1 orang itu datang.',
+  'Menurut kalian, warung apa yang pernah kalian tolong kayak gini?\\nCoba komen.'
 ];
 
 const Mother=({x=0,cry=false,smile=false,scale=1})=><g transform={`translate(${x} 0) scale(${scale})`}>
@@ -77,7 +77,7 @@ const StoryScene=({index})=>{
     {index===8&&<><Mother x={500} smile/><Child x={225} y={0}/><text x="360" y="250" textAnchor="middle" fill="#fff8e6" fontSize="44" fontWeight="bold">JANGAN MENYERAH</text></>}
     {index===9&&<><Mother x={500} smile/><Child x={220} y={0}/><rect x="110" y="300" width="500" height="100" rx="24" fill="#fff1d6" opacity=".94"/><text x="360" y="365" textAnchor="middle" fill="#79503d" fontSize="36" fontWeight="bold">CERITAKAN DI KOMENTAR</text></>}</svg>
     <AbsoluteFill style={{justifyContent:'flex-end',padding:'0 42px 80px',background:'linear-gradient(transparent 55%,rgba(13,28,34,.88))'}}>
-      <div style={{color:'#fff5df',fontFamily:'Arial,sans-serif',fontSize:29,fontWeight:700,lineHeight:1.28,textAlign:'center',whiteSpace:'pre-line',textShadow:'0 3px 8px #172b32',padding:'0 4px'}}>{caption}</div>
+      <div style={{color:'#fff5df',fontFamily:'Arial,sans-serif',fontSize:25,fontWeight:700,lineHeight:1.32,textAlign:'center',whiteSpace:'pre-line',textShadow:'0 3px 8px #172b32',padding:'0 4px'}}>{caption}</div>
       <div style={{margin:'22px auto 0',width:82,height:5,borderRadius:9,background:'#e8bd79'}}/>
     </AbsoluteFill>
   </AbsoluteFill>;
