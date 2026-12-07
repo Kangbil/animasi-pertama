@@ -1,4 +1,5 @@
 import React from 'react';
+import * as THREE from 'three';
 import {AbsoluteFill, Composition, useCurrentFrame, interpolate, staticFile, Audio} from 'remotion';
 
 const clamp = {extrapolateLeft:'clamp', extrapolateRight:'clamp'};
@@ -118,88 +119,113 @@ const FarmerScene = () => {
 
 const CarScene = () => {
   const f = useCurrentFrame();
-  const wheel = f * 13;
-  const road = f * 13;
-  const trees = (f * 5.5) % 900;
-  const bob = Math.sin(f * 0.22) * 2.2;
-  const approach = interpolate(f,[0,149],[0.86,1.14],clamp);
-  const approachY = interpolate(f,[0,149],[-25,28],clamp);
-  const sunPulse = 0.75 + Math.sin(f * 0.035) * 0.08;
+  const frame = f;
+  const W = 720, H = 1280;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(54, W/H, 0.1, 180);
+  const travel = frame * 0.22;
+  camera.position.set(4.1, 3.0, travel - 8.5);
+  camera.lookAt(0, 0.35, travel + 5.5);
+
+  const addMesh = (geometry, color, x, y, z, group, rx=0, ry=0, rz=0) => {
+    const material = new THREE.MeshBasicMaterial({color:color, side:THREE.DoubleSide});
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x,y,z);
+    mesh.rotation.set(rx,ry,rz);
+    group.add(mesh);
+    return mesh;
+  };
+  const world = new THREE.Group();
+  scene.add(world);
+  addMesh(new THREE.BoxGeometry(200,0.12,130), "#6f9b65", 0,-0.28,travel+45,world);
+  addMesh(new THREE.BoxGeometry(10,0.18,130), "#3e4850", 0,-0.16,travel+45,world);
+  addMesh(new THREE.BoxGeometry(0.16,0.025,130), "#f4e5bb", -4.88,-0.055,travel+45,world);
+  addMesh(new THREE.BoxGeometry(0.16,0.025,130), "#f4e5bb", 4.88,-0.055,travel+45,world);
+  for(let i=0;i<13;i++){
+    const z=travel+5+i*9;
+    addMesh(new THREE.BoxGeometry(0.16,0.025,3.8), "#fff0c7", 0,-0.045,z,world);
+  }
+  for(let i=0;i<10;i++){
+    const z=travel+3+i*10;
+    for(const side of [-1,1]){
+      const x=side*(6.5+(i%3)*0.8);
+      addMesh(new THREE.CylinderGeometry(0.16,0.22,2.2,7), "#75563e", x,0.85,z,world);
+      addMesh(new THREE.ConeGeometry(1.15,2.5,7), i%2 ? "#3e7953" : "#568b5c", x,2.95,z,world);
+      addMesh(new THREE.ConeGeometry(0.82,1.8,7), "#6c9a61", x,3.65,z+0.05,world);
+    }
+  }
+
+  const car = new THREE.Group();
+  world.add(car);
+  car.position.set(0,0.48,travel+1.0);
+  addMesh(new THREE.BoxGeometry(2.15,0.62,4.25), "#e97832", 0,0,0,car);
+  addMesh(new THREE.BoxGeometry(2.0,0.16,3.65), "#ffb84f", 0,0.34,0.02,car);
+  addMesh(new THREE.BoxGeometry(1.72,0.78,2.0), "#f28b3e", 0,0.68,0.28,car);
+  addMesh(new THREE.BoxGeometry(1.58,0.52,0.08), "#9bd5e3", 0,0.73,-0.76,car, -0.12,0,0);
+  addMesh(new THREE.BoxGeometry(1.58,0.48,0.08), "#8dc8d8", 0,0.72,1.28,car, 0.12,0,0);
+  addMesh(new THREE.BoxGeometry(0.08,0.55,1.75), "#d96a31", 0,0.72,0.25,car);
+  addMesh(new THREE.BoxGeometry(0.16,0.18,0.12), "#fff2c5", -0.78,0.02,-2.14,car);
+  addMesh(new THREE.BoxGeometry(0.16,0.18,0.12), "#fff2c5", 0.78,0.02,-2.14,car);
+  addMesh(new THREE.BoxGeometry(0.18,0.16,0.1), "#d74732", -0.82,0.02,2.14,car);
+  addMesh(new THREE.BoxGeometry(0.18,0.16,0.1), "#d74732", 0.82,0.02,2.14,car);
+  const wheelMeshes=[];
+  for(const x of [-1.08,1.08]){
+    for(const z of [-1.35,1.35]){
+      const tire=addMesh(new THREE.CylinderGeometry(0.46,0.46,0.28,16), "#20282e", x,-0.28,z,car,0,0,Math.PI/2);
+      wheelMeshes.push(tire);
+      addMesh(new THREE.CylinderGeometry(0.25,0.25,0.3,12), "#aebdc0", x,-0.28,z,car,0,0,Math.PI/2);
+      addMesh(new THREE.CylinderGeometry(0.09,0.09,0.32,10), "#e9eee5", x,-0.28,z,car,0,0,Math.PI/2);
+    }
+  }
+  wheelMeshes.forEach((w)=>{w.rotation.x=frame*0.24;});
+  car.rotation.y = Math.sin(frame*0.025)*0.012;
+
+  scene.updateMatrixWorld(true);
+  camera.updateMatrixWorld(true);
+  const light = new THREE.Vector3(-0.4,0.9,-0.5).normalize();
+  const polygons=[];
+  world.traverse((obj)=>{
+    if(!obj.isMesh) return;
+    const geo=obj.geometry;
+    const pos=geo.attributes.position;
+    const index=geo.index;
+    const count=index ? index.count : pos.count;
+    const color=obj.material.color;
+    for(let i=0;i<count;i+=3){
+      const ids=index ? [index.getX(i),index.getX(i+1),index.getX(i+2)] : [i,i+1,i+2];
+      const pts=ids.map((id)=>{
+        const v=new THREE.Vector3().fromBufferAttribute(pos,id).applyMatrix4(obj.matrixWorld);
+        return v;
+      });
+      const normal=new THREE.Vector3().subVectors(pts[1],pts[0]).cross(new THREE.Vector3().subVectors(pts[2],pts[0])).normalize();
+      const shade=0.62+Math.max(0,normal.dot(light))*0.38;
+      const projected=pts.map((v)=>v.clone().project(camera));
+      if(projected.some((p)=>p.z < -1 || p.z > 1)) continue;
+      const coords=projected.map((p)=>({x:(p.x*0.5+0.5)*W,y:(-p.y*0.5+0.5)*H}));
+      if(coords.some(p=>!Number.isFinite(p.x)||!Number.isFinite(p.y))) continue;
+      const depth=pts.reduce((s,v)=>s+v.distanceTo(camera.position),0)/3;
+      const c=color.clone().multiplyScalar(shade);
+      polygons.push({depth,points:coords.map(p=>p.x.toFixed(1)+","+p.y.toFixed(1)).join(" "),fill:"#"+c.getHexString()});
+    }
+  });
+  polygons.sort((a,b)=>b.depth-a.depth);
+
   return (
-    <AbsoluteFill style={{background:'#b7d5df',overflow:'hidden'}}>
-      <Audio src={staticFile('bgm.wav')} volume={0.45}/>
-      <svg width="100%" height="100%" viewBox="0 0 720 1280" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="carSky" x2="0" y2="1"><stop stopColor="#83c6e2"/><stop offset="1" stopColor="#f4d7a0"/></linearGradient>
-          <linearGradient id="carPaint" x2="0.2" y2="1"><stop stopColor="#ffdb76"/><stop offset=".48" stopColor="#f28b42"/><stop offset="1" stopColor="#b94c32"/></linearGradient>
-          <linearGradient id="windshield" x2="1" y2="1"><stop stopColor="#bce8ef"/><stop offset="1" stopColor="#477f91"/></linearGradient>
-          <linearGradient id="roadGrad" x2="0" y2="1"><stop stopColor="#66747a"/><stop offset="1" stopColor="#303d46"/></linearGradient>
-          <filter id="carShadow"><feGaussianBlur stdDeviation="15"/></filter>
-        </defs>
-        <rect width="720" height="1280" fill="url(#carSky)"/>
-        <circle cx="555" cy="190" r="76" fill="#fff0b6" opacity={sunPulse}/>
-        <g fill="#fff8e9" opacity=".65">
-          <g transform={`translate(${(f*1.2)%900-180},0)`}><ellipse cx="140" cy="260" rx="76" ry="20"/><ellipse cx="190" cy="245" rx="50" ry="29"/><ellipse cx="235" cy="261" rx="67" ry="18"/></g>
-          <g transform={`translate(${(f*.7)%900-300},0)`}><ellipse cx="570" cy="350" rx="65" ry="17"/><ellipse cx="610" cy="335" rx="44" ry="25"/><ellipse cx="650" cy="350" rx="58" ry="17"/></g>
+    <AbsoluteFill style={{background:"linear-gradient(180deg,#82c6e1 0%,#e9d9b2 47%,#789a6a 48%,#496b50 100%)",overflow:"hidden"}}>
+      <Audio src={staticFile("bgm.wav")} volume={0.45}/>
+      <svg width="100%" height="100%" viewBox="0 0 720 1280">
+        <circle cx="555" cy="190" r="72" fill="#fff0b8" opacity="0.85"/>
+        <g fill="#fff8e9" opacity="0.55">
+          <ellipse cx="135" cy="260" rx="78" ry="19"/><ellipse cx="185" cy="245" rx="52" ry="28"/><ellipse cx="230" cy="260" rx="62" ry="18"/>
+          <ellipse cx="545" cy="345" rx="68" ry="17"/><ellipse cx="595" cy="330" rx="44" ry="24"/><ellipse cx="640" cy="345" rx="55" ry="16"/>
         </g>
-        <path d="M0 570 Q120 410 250 520 Q390 350 520 500 Q620 420 720 510 L720 880 L0 880Z" fill="#88a982"/>
-        <path d="M0 660 Q140 540 280 640 Q440 520 720 650 L720 930 L0 930Z" fill="#648b68"/>
-        <path d="M0 780 Q180 700 350 780 Q530 690 720 770 L720 1030 L0 1030Z" fill="#9caa70"/>
-        <path d="M0 870 L720 870 L720 1280 L0 1280Z" fill="url(#roadGrad)"/>
-        <path d="M0 870 L720 870" stroke="#e7d6a1" strokeWidth="18"/>
-        <g opacity=".9" fill="none" stroke="#f4e7bd" strokeWidth="13" strokeLinecap="round">
-          {Array.from({length:4},(_,i)=>{const y=890+((i*120+road)%480);return <path key={i} d={`M360 ${y} l0 72`}/>;})}
-        </g>
-        <g>
-          {Array.from({length:9},(_,i)=>{
-            const x=((i*150-trees+1080)%1080)-180;
-            const y=700+(i%3)*24;
-            return <g key={i} transform={`translate(${x},${y})`}>
-              <path d="M-8 90 L-4 20 L12 20 L18 90Z" fill="#76563d"/>
-              <circle cx="4" cy="0" r="45" fill={i%2?'#477c58':'#568b5e'}/>
-              <circle cx="-18" cy="16" r="28" fill="#6a9a69"/>
-              <circle cx="24" cy="18" r="25" fill="#3f744f"/>
-            </g>;
-          })}
-        </g>
-        <ellipse cx="360" cy={1050+bob} rx="205" ry="38" fill="#101b22" opacity=".38" filter="url(#carShadow)"/>
-        <g transform={`translate(0,${bob})`}>
-          <g transform={`translate(360 ${900+approachY}) scale(${approach}) translate(-360 -900)`}>
-          {/* rear motion streaks */}
-          <g stroke="#fff2cf" strokeWidth="5" strokeLinecap="round" opacity=".55">
-            <path d="M105 916 L205 916"/><path d="M82 950 L180 950"/><path d="M130 984 L195 984"/>
-          </g>
-          {/* car body */}
-          <path d="M126 934 Q143 884 216 858 L280 784 Q305 748 365 746 L465 751 Q504 756 531 801 L585 865 Q620 881 628 925 L620 988 Q610 1017 572 1021 L151 1021 Q111 1007 112 970Z" fill="url(#carPaint)" stroke="#873f2d" strokeWidth="9"/>
-          <path d="M244 858 L302 790 Q321 771 367 770 L447 774 Q474 778 493 813 L522 860Z" fill="url(#windshield)" stroke="#8a4933" strokeWidth="8"/>
-          <path d="M380 773 L378 858" stroke="#f7c16b" strokeWidth="8"/>
-          <path d="M253 864 L514 864" stroke="#ffe1a0" strokeWidth="7" opacity=".75"/>
-          <path d="M143 921 Q360 900 610 921" fill="none" stroke="#ffca73" strokeWidth="9" opacity=".8"/>
-          <path d="M119 951 Q360 935 625 951" fill="none" stroke="#8d3e2c" strokeWidth="5"/>
-          <rect x="129" y="918" width="42" height="25" rx="10" fill="#fff3c7" stroke="#9b5436" strokeWidth="5"/>
-          <rect x="574" y="918" width="40" height="25" rx="10" fill="#fff3c7" stroke="#9b5436" strokeWidth="5"/>
-          <path d="M195 980 Q360 1000 548 980" fill="none" stroke="#f5b45f" strokeWidth="8"/>
-          <rect x="319" y="952" width="82" height="26" rx="9" fill="#a94a32" opacity=".75"/>
-          {/* wheels with rotating spokes */}
-          {[220,520].map((x)=><g key={x}>
-            <circle cx={x} cy="1000" r="57" fill="#202a31" stroke="#111a20" strokeWidth="9"/>
-            <circle cx={x} cy="1000" r="35" fill="#b9c4c2" stroke="#53616a" strokeWidth="7"/>
-            <g transform={`rotate(${wheel} ${x} 1000)`} stroke="#687982" strokeWidth="6" strokeLinecap="round">
-              <path d={`M${x} 970 V1030 M${x-30} 1000 H${x+30} M${x-21} 979 L${x+21} 1021 M${x+21} 979 L${x-21} 1021`}/>
-            </g>
-            <circle cx={x} cy="1000" r="10" fill="#e3e5d9"/>
-          </g>)}
-          <path d="M147 1020 Q360 1040 586 1020" stroke="#442e2b" strokeWidth="8" fill="none"/>
-          </g>
-        </g>
-        <g fill="#fff4d6" opacity=".7"><circle cx={90+(f*7)%500} cy="1100" r="5"/><circle cx={170+(f*5)%400} cy="1140" r="4"/><circle cx={520+(f*6)%300} cy="1080" r="5"/></g>
+        {polygons.map((p,i)=><polygon key={i} points={p.points} fill={p.fill} stroke={p.fill} strokeWidth="0.4"/>)}
       </svg>
-      <div style={{position:'absolute',top:76,width:'100%',textAlign:'center',fontSize:18,letterSpacing:6,fontWeight:800,color:'#fff8e7',textShadow:'0 3px 10px #405c58'}}>PERJALANAN SORE</div>
-      <div style={{position:'absolute',bottom:72,width:'100%',textAlign:'center',fontSize:17,letterSpacing:4,color:'#fff4dc',textShadow:'0 2px 8px #263b43'}}>MELAJU MENEMBUS JALAN</div>
+      <div style={{position:"absolute",top:76,width:"100%",textAlign:"center",fontSize:18,letterSpacing:6,fontWeight:800,color:"#fff8e7",textShadow:"0 3px 10px #405c58"}}>PERJALANAN SORE</div>
+      <div style={{position:"absolute",bottom:72,width:"100%",textAlign:"center",fontSize:17,letterSpacing:4,color:"#fff4dc",textShadow:"0 2px 8px #263b43"}}>MELAJU DI JALAN 3D</div>
     </AbsoluteFill>
   );
 };
-
 export const Root = () => (
   <>
     <Composition id="Judul" component={FarmerScene} durationInFrames={300} fps={30} width={720} height={1280}/>
