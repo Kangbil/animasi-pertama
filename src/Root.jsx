@@ -115,6 +115,90 @@ const FarmerScene = () => {
   );
 };
 
+
+const CarScene = () => {
+  const f = useCurrentFrame();
+  const wheel = f * 18;
+  const road = (f * 13) % 260;
+  const trees = (f * 5.5) % 900;
+  const bob = Math.sin(f * 0.22) * 2.2;
+  const sunPulse = 0.75 + Math.sin(f * 0.035) * 0.08;
+  return (
+    <AbsoluteFill style={{background:'#b7d5df',overflow:'hidden'}}>
+      <Audio src={staticFile('bgm.wav')} volume={0.45}/>
+      <svg width="100%" height="100%" viewBox="0 0 720 1280" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="carSky" x2="0" y2="1"><stop stopColor="#83c6e2"/><stop offset="1" stopColor="#f4d7a0"/></linearGradient>
+          <linearGradient id="carPaint" x2="0.2" y2="1"><stop stopColor="#ffdb76"/><stop offset=".48" stopColor="#f28b42"/><stop offset="1" stopColor="#b94c32"/></linearGradient>
+          <linearGradient id="windshield" x2="1" y2="1"><stop stopColor="#bce8ef"/><stop offset="1" stopColor="#477f91"/></linearGradient>
+          <linearGradient id="roadGrad" x2="0" y2="1"><stop stopColor="#66747a"/><stop offset="1" stopColor="#303d46"/></linearGradient>
+          <filter id="carShadow"><feGaussianBlur stdDeviation="15"/></filter>
+        </defs>
+        <rect width="720" height="1280" fill="url(#carSky)"/>
+        <circle cx="555" cy="190" r="76" fill="#fff0b6" opacity={sunPulse}/>
+        <g fill="#fff8e9" opacity=".65">
+          <g transform={`translate(${(f*1.2)%900-180},0)`}><ellipse cx="140" cy="260" rx="76" ry="20"/><ellipse cx="190" cy="245" rx="50" ry="29"/><ellipse cx="235" cy="261" rx="67" ry="18"/></g>
+          <g transform={`translate(${(f*.7)%900-300},0)`}><ellipse cx="570" cy="350" rx="65" ry="17"/><ellipse cx="610" cy="335" rx="44" ry="25"/><ellipse cx="650" cy="350" rx="58" ry="17"/></g>
+        </g>
+        <path d="M0 570 Q120 410 250 520 Q390 350 520 500 Q620 420 720 510 L720 880 L0 880Z" fill="#88a982"/>
+        <path d="M0 660 Q140 540 280 640 Q440 520 720 650 L720 930 L0 930Z" fill="#648b68"/>
+        <path d="M0 780 Q180 700 350 780 Q530 690 720 770 L720 1030 L0 1030Z" fill="#9caa70"/>
+        <path d="M0 870 L720 870 L720 1280 L0 1280Z" fill="url(#roadGrad)"/>
+        <path d="M0 870 L720 870" stroke="#e7d6a1" strokeWidth="18"/>
+        <g opacity=".9" fill="none" stroke="#f4e7bd" strokeWidth="13" strokeLinecap="round">
+          {Array.from({length:7},(_,i)=><path key={i} d={`M360 ${900+i*160+road} l0 72`}/>)}
+        </g>
+        <g>
+          {Array.from({length:9},(_,i)=>{
+            const x=((i*150-trees+1080)%1080)-180;
+            const y=700+(i%3)*24;
+            return <g key={i} transform={`translate(${x},${y})`}>
+              <path d="M-8 90 L-4 20 L12 20 L18 90Z" fill="#76563d"/>
+              <circle cx="4" cy="0" r="45" fill={i%2?'#477c58':'#568b5e'}/>
+              <circle cx="-18" cy="16" r="28" fill="#6a9a69"/>
+              <circle cx="24" cy="18" r="25" fill="#3f744f"/>
+            </g>;
+          })}
+        </g>
+        <ellipse cx="360" cy={1050+bob} rx="205" ry="38" fill="#101b22" opacity=".38" filter="url(#carShadow)"/>
+        <g transform={`translate(0,${bob})`}>
+          {/* rear motion streaks */}
+          <g stroke="#fff2cf" strokeWidth="5" strokeLinecap="round" opacity=".55">
+            <path d="M105 916 L205 916"/><path d="M82 950 L180 950"/><path d="M130 984 L195 984"/>
+          </g>
+          {/* car body */}
+          <path d="M126 934 Q143 884 216 858 L280 784 Q305 748 365 746 L465 751 Q504 756 531 801 L585 865 Q620 881 628 925 L620 988 Q610 1017 572 1021 L151 1021 Q111 1007 112 970Z" fill="url(#carPaint)" stroke="#873f2d" strokeWidth="9"/>
+          <path d="M244 858 L302 790 Q321 771 367 770 L447 774 Q474 778 493 813 L522 860Z" fill="url(#windshield)" stroke="#8a4933" strokeWidth="8"/>
+          <path d="M380 773 L378 858" stroke="#f7c16b" strokeWidth="8"/>
+          <path d="M253 864 L514 864" stroke="#ffe1a0" strokeWidth="7" opacity=".75"/>
+          <path d="M143 921 Q360 900 610 921" fill="none" stroke="#ffca73" strokeWidth="9" opacity=".8"/>
+          <path d="M119 951 Q360 935 625 951" fill="none" stroke="#8d3e2c" strokeWidth="5"/>
+          <rect x="129" y="918" width="42" height="25" rx="10" fill="#fff3c7" stroke="#9b5436" strokeWidth="5"/>
+          <rect x="574" y="918" width="40" height="25" rx="10" fill="#fff3c7" stroke="#9b5436" strokeWidth="5"/>
+          <path d="M195 980 Q360 1000 548 980" fill="none" stroke="#f5b45f" strokeWidth="8"/>
+          <rect x="319" y="952" width="82" height="26" rx="9" fill="#a94a32" opacity=".75"/>
+          {/* wheels with rotating spokes */}
+          {[220,520].map((x)=><g key={x}>
+            <circle cx={x} cy="1000" r="57" fill="#202a31" stroke="#111a20" strokeWidth="9"/>
+            <circle cx={x} cy="1000" r="35" fill="#b9c4c2" stroke="#53616a" strokeWidth="7"/>
+            <g transform={`rotate(${wheel} ${x} 1000)`} stroke="#687982" strokeWidth="6" strokeLinecap="round">
+              <path d={`M${x} 970 V1030 M${x-30} 1000 H${x+30} M${x-21} 979 L${x+21} 1021 M${x+21} 979 L${x-21} 1021`}/>
+            </g>
+            <circle cx={x} cy="1000" r="10" fill="#e3e5d9"/>
+          </g>)}
+          <path d="M147 1020 Q360 1040 586 1020" stroke="#442e2b" strokeWidth="8" fill="none"/>
+        </g>
+        <g fill="#fff4d6" opacity=".7"><circle cx={90+(f*7)%500} cy="1100" r="5"/><circle cx={170+(f*5)%400} cy="1140" r="4"/><circle cx={520+(f*6)%300} cy="1080" r="5"/></g>
+      </svg>
+      <div style={{position:'absolute',top:76,width:'100%',textAlign:'center',fontSize:18,letterSpacing:6,fontWeight:800,color:'#fff8e7',textShadow:'0 3px 10px #405c58'}}>PERJALANAN SORE</div>
+      <div style={{position:'absolute',bottom:72,width:'100%',textAlign:'center',fontSize:17,letterSpacing:4,color:'#fff4dc',textShadow:'0 2px 8px #263b43'}}>MELAJU MENEMBUS JALAN</div>
+    </AbsoluteFill>
+  );
+};
+
 export const Root = () => (
-  <Composition id="Judul" component={FarmerScene} durationInFrames={300} fps={30} width={720} height={1280}/>
+  <>
+    <Composition id="Judul" component={FarmerScene} durationInFrames={300} fps={30} width={720} height={1280}/>
+    <Composition id="Mobil" component={CarScene} durationInFrames={300} fps={30} width={720} height={1280}/>
+  </>
 );
