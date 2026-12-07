@@ -2,49 +2,50 @@
 
 Web app terpisah untuk mengirim instruksi ke workflow Gemini Assistant dan menjalankan render video yang sudah ada di repository.
 
-## Target hosting: Cloudflare Workers
+## Deploy ke Cloudflare tanpa komputer
 
-Aplikasi menggunakan Next.js API routes, sehingga deploy sebagai **Cloudflare Worker melalui OpenNext** (bukan Cloudflare Pages static export).
+Aplikasi disiapkan untuk **Cloudflare Workers melalui OpenNext**. Deploy dapat dijalankan langsung dari GitHub Actions, jadi tidak perlu memasang terminal di HP.
 
-### Persiapan Cloudflare
+### 1. Siapkan akun Cloudflare
 
 1. Masuk atau buat akun di https://dash.cloudflare.com/
-2. Buka **Workers & Pages** dan pastikan akun sudah aktif.
-3. Deploy dari komputer dengan Wrangler, dari folder `web`:
-   ```bash
-   npm install
-   npx wrangler login
-   npm run deploy
-   ```
-   Perintah login akan membuka proses otorisasi Cloudflare. Setelah berhasil, perintah deploy akan membuat Worker bernama `animasi-studio-web`.
+2. Buka **Workers & Pages**.
+3. Dari halaman akun, salin **Account ID**.
+4. Buat API Token di **My Profile → API Tokens** dengan izin mengelola Workers Scripts pada akun tersebut. Jangan bagikan token di chat.
 
-### Secrets yang wajib dipasang
+### 2. Tambahkan GitHub Actions Secrets
 
-Atur secrets di Worker `animasi-studio-web` melalui Cloudflare Dashboard (Workers & Pages → animasi-studio-web → Settings → Variables and Secrets), atau gunakan Wrangler:
+Di repository GitHub `Kangbil/animasi-pertama`, buka **Settings → Secrets and variables → Actions → New repository secret**. Tambahkan lima secret berikut:
 
-```bash
-npx wrangler secret put GITHUB_TOKEN
-npx wrangler secret put STUDIO_PASSWORD
-npx wrangler secret put STUDIO_SESSION_SECRET
-```
+| Nama secret | Isi |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | API Token Cloudflare |
+| `CLOUDFLARE_ACCOUNT_ID` | Account ID Cloudflare |
+| `STUDIO_GITHUB_TOKEN` | GitHub fine-grained token untuk repository ini, izin **Actions: Read and write** |
+| `STUDIO_PASSWORD` | Kata sandi pribadi untuk masuk ke studio |
+| `STUDIO_SESSION_SECRET` | String acak panjang untuk menandatangani sesi |
 
-- `GITHUB_TOKEN`: GitHub fine-grained personal access token, dibatasi hanya ke repository `Kangbil/animasi-pertama`, dengan **Actions: Read and write**.
-- `STUDIO_PASSWORD`: kata sandi pribadi untuk membuka studio.
-- `STUDIO_SESSION_SECRET`: string acak panjang untuk menandatangani sesi.
+Jangan kirim nilai secret ke chat atau menaruhnya di kode.
 
-Jangan kirim atau menaruh nilai rahasia tersebut di kode, chat, atau variabel `NEXT_PUBLIC_*`.
+### 3. Jalankan deploy
 
-Gemini API key tetap berada di GitHub Actions Secrets sebagai `GEMINI_API_KEY`; tidak perlu dimasukkan ke Cloudflare atau browser.
+1. Di GitHub repository, buka tab **Actions**.
+2. Pilih workflow **Deploy studio to Cloudflare**.
+3. Tekan **Run workflow** pada branch `web-studio`.
+4. Tunggu sampai workflow selesai dengan status hijau.
+5. Buka detail workflow untuk melihat alamat Worker yang dibuat, biasanya berakhiran `.workers.dev`.
 
-## Repository dan branch
+Setelah berhasil, studio dapat dibuka dari browser HP melalui alamat tersebut.
+
+## Detail proyek
 
 - Repository: `Kangbil/animasi-pertama`
 - Branch aplikasi web: `web-studio`
 - Folder aplikasi: `web`
 - Worker: `animasi-studio-web`
 
-Aplikasi web memicu workflow Gemini Assistant dan Render video yang sudah ada pada branch `main`. Kode aplikasi web tetap terpisah di branch `web-studio`, sehingga proyek Remotion yang lama tidak ditimpa.
+Gemini API key tetap berada di GitHub Actions Secrets sebagai `GEMINI_API_KEY`; tidak perlu dimasukkan ke Cloudflare atau browser. Aplikasi web memicu workflow Gemini Assistant dan Render video yang sudah ada pada branch `main`. Kode aplikasi web tetap terpisah di branch `web-studio`, sehingga proyek Remotion lama tidak ditimpa.
 
-## Catatan
+## Status
 
-Build Next.js dan Cloudflare Worker telah lulus di GitHub Actions. **Deploy publik belum dilakukan** karena memerlukan otorisasi akun Cloudflare. Hosting dan GitHub Actions memiliki batas kuota paket gratis; penggunaan berbayar tidak perlu diaktifkan untuk persiapan awal.
+Build Next.js dan Cloudflare Worker telah lulus di GitHub Actions. **Deploy publik belum dilakukan** karena masih memerlukan akun Cloudflare dan lima GitHub Actions Secrets di atas. Paket gratis memiliki batas kuota; tidak perlu mengaktifkan layanan berbayar untuk persiapan awal.
