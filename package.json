@@ -7,7 +7,9 @@
     "dev": "vite --host 0.0.0.0",
     "build:studio": "vite build",
     "render:video": "node scripts/create-bgm.js && remotion render src/index.js Orang out/orang.mp4",
-    "build": "npm run build:studio && npm run render:video"
+    "build": "npm run build:studio && npm run render:video",
+    "lint:hyperframes": "hyperframes lint ./hyperframes --json",
+    "render:hyperframes": "hyperframes render -o ../out/hyperframes-navy-teal.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
@@ -16,7 +18,8 @@
     "three": "^0.171.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.0"
+    "remotion": "^4.0.0",
+    "hyperframes": "0.10.20"
   },
   "devDependencies": {}
 }
