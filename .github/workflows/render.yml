@@ -53,14 +53,19 @@ jobs:
         run: npm install
       - name: Prepare HyperFrames browser
         run: npx hyperframes browser ensure
-      - name: Check HyperFrames composition
+      - name: Check HyperFrames compositions
         run: npx hyperframes lint ./hyperframes --json
-      - name: Render Navy Teal test
+      - name: Render Navy Teal title test
         working-directory: hyperframes
         run: |
           mkdir -p ../out
           npx hyperframes render -o ../out/hyperframes-navy-teal.mp4
+      - name: Render moving car animation
+        working-directory: hyperframes/car
+        run: npx hyperframes render -o ../../out/hyperframes-car-drive.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: hyperframes-navy-teal-test
-          path: out/hyperframes-navy-teal.mp4
+          name: hyperframes-motion-tests
+          path: |
+            out/hyperframes-navy-teal.mp4
+            out/hyperframes-car-drive.mp4
