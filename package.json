@@ -6,10 +6,10 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build:studio": "vite build",
-    "render:video": "node scripts/create-bgm.js && remotion render src/index.js Orang out/orang.mp4 && remotion render src/index.js WarungStory out/warung-story.mp4",
+    "render:video": "node scripts/create-bgm.js && remotion render src/index.js WarungStory out/warung-story.mp4",
     "build": "npm run build:studio && npm run render:video",
-    "lint:hyperframes": "hyperframes lint ./hyperframes --json",
-    "render:hyperframes": "hyperframes render -o ../out/hyperframes-navy-teal.mp4"
+    "lint:hyperframes": "hyperframes lint ./hyperframes/warung --json",
+    "render:hyperframes": "cd hyperframes/warung && hyperframes render -o ../../out/hyperframes-warung-intro.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
