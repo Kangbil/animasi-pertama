@@ -226,9 +226,124 @@ const CarScene = () => {
     </AbsoluteFill>
   );
 };
-export const Root = () => (
+
+const HumanScene = () => {
+  const frame = useCurrentFrame();
+  const W=720,H=1280;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38,W/H,0.1,100);
+  camera.position.set(0,2.15,9.4);
+  camera.lookAt(0,1.45,0);
+  const mat=(color)=>new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide});
+  const person=new THREE.Group(); scene.add(person);
+  const add=(geo,color,x,y,z,parent=person)=>{
+    const m=new THREE.Mesh(geo,mat(color)); m.position.set(x,y,z); parent.add(m); return m;
+  };
+  const ball=(color,sx,sy,sz,x,y,z)=>{
+    const m=add(new THREE.SphereGeometry(1,16,12),color,x,y,z);
+    m.scale.set(sx,sy,sz); return m;
+  };
+  const torso=ball("#287c91",0.39,0.58,0.24,0,1.83,0);
+  const shirtHem=add(new THREE.CylinderGeometry(0.33,0.37,0.16,16),"#236779",0,1.37,0);
+  const neck=ball("#bd805e",0.12,0.16,0.13,0,2.42,0);
+  const head=ball("#d69a72",0.29,0.34,0.27,0,2.79,0);
+  // Hair cap and side locks
+  ball("#302a28",0.30,0.15,0.28,0,3.02,0.005);
+  ball("#302a28",0.075,0.19,0.24,-0.245,2.83,0);
+  ball("#302a28",0.075,0.19,0.24,0.245,2.83,0);
+  // Face points toward the camera (+Z)
+  ball("#fff2dc",0.045,0.035,0.025,-0.105,2.82,0.247);
+  ball("#fff2dc",0.045,0.035,0.025,0.105,2.82,0.247);
+  ball("#302a28",0.018,0.023,0.012,-0.105,2.82,0.27);
+  ball("#302a28",0.018,0.023,0.012,0.105,2.82,0.27);
+  ball("#9d594b",0.075,0.018,0.018,0,2.68,0.263);
+  const pants=ball("#34485c",0.34,0.25,0.22,0,1.22,0);
+  const makeLimb=(color,radius)=>{
+    const mesh=add(new THREE.CylinderGeometry(radius*0.78,radius,1,12),color,0,0,0);
+    return mesh;
+  };
+  const upperArms=[makeLimb("#d69a72",0.105),makeLimb("#d69a72",0.105)];
+  const foreArms=[makeLimb("#d69a72",0.085),makeLimb("#d69a72",0.085)];
+  const thighs=[makeLimb("#34485c",0.145),makeLimb("#34485c",0.145)];
+  const shins=[makeLimb("#34485c",0.105),makeLimb("#34485c",0.105)];
+  const joints=[];
+  for(let i=0;i<8;i++) joints.push(ball("#d69a72",0.105,0.105,0.105,0,0,0));
+  const shoes=[ball("#e8dfcf",0.17,0.09,0.25,-0.0,0.12,0.08),ball("#e8dfcf",0.17,0.09,0.25,0,0.12,0.08)];
+  const placeSegment=(mesh,a,b)=>{
+    const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);
+    mesh.position.copy(A).add(B).multiplyScalar(0.5);
+    mesh.scale.y=d.length();
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+  };
+  const phase=frame/30*Math.PI*2*0.85;
+  const bob=Math.abs(Math.sin(phase*2))*0.035;
+  person.position.y=bob;
+  torso.rotation.z=Math.sin(phase)*0.035;
+  head.position.y=2.79+bob*0.3;
+  // Alternating legs; opposite arm swing keeps the gait balanced.
+  const footData=[];
+  for(let i=0;i<2;i++){
+    const s=i===0?1:-1;
+    const leg=Math.sin(phase+s*Math.PI);
+    const lift=Math.max(0,Math.cos(phase+s*Math.PI))*0.22;
+    const hip=[s*0.18,1.27,0];
+    const knee=[s*0.20+leg*0.10,0.72+lift*0.18,leg*0.05];
+    const ankle=[s*0.20+leg*0.25,0.19+lift,leg*0.16];
+    placeSegment(thighs[i],hip,knee);
+    placeSegment(shins[i],knee,ankle);
+    joints[i].position.set(...knee);
+    joints[i+2].position.set(...ankle);
+    shoes[i].position.set(ankle[0]+leg*0.025,ankle[1]-0.08,ankle[2]+0.11);
+    shoes[i].rotation.y=leg*0.08;
+    footData.push({leg,lift});
+    const armSwing=-leg*0.34;
+    const shoulder=[s*0.37,2.24,0];
+    const elbow=[s*0.48+armSwing*0.55,1.83,0.03];
+    const hand=[s*0.48+armSwing,1.48,0.08];
+    placeSegment(upperArms[i],shoulder,elbow);
+    placeSegment(foreArms[i],elbow,hand);
+    joints[i+4].position.set(...elbow);
+    joints[i+6].position.set(...hand);
+  }
+  // Ground plane and soft painted scenery
+  add(new THREE.PlaneGeometry(200,200),"#8eaa78",0,-0.015,-8).rotation.x=-Math.PI/2;
+  const polygons=[];
+  scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
+  const light=new THREE.Vector3(-0.4,0.9,0.6).normalize();
+  scene.traverse(obj=>{
+    if(!obj.isMesh)return;
+    const pos=obj.geometry.attributes.position,idx=obj.geometry.index,count=idx?idx.count:pos.count;
+    const color=obj.material.color;
+    for(let i=0;i<count;i+=3){
+      const ids=idx?[idx.getX(i),idx.getX(i+1),idx.getX(i+2)]:[i,i+1,i+2];
+      const pts=ids.map(id=>new THREE.Vector3().fromBufferAttribute(pos,id).applyMatrix4(obj.matrixWorld));
+      const projected=pts.map(v=>v.clone().project(camera));
+      if(projected.some(p=>p.z < -1 || p.z > 1))continue;
+      const normal=new THREE.Vector3().subVectors(pts[1],pts[0]).cross(new THREE.Vector3().subVectors(pts[2],pts[0])).normalize();
+      const shade=0.72+Math.max(0,normal.dot(light))*0.28;
+      const coords=projected.map(p=>({x:(p.x*.5+.5)*W,y:(-p.y*.5+.5)*H}));
+      const depth=pts.reduce((sum,v)=>sum+v.distanceTo(camera.position),0)/3;
+      const c=color.clone().multiplyScalar(shade);
+      polygons.push({depth,points:coords.map(p=>p.x.toFixed(1)+","+p.y.toFixed(1)).join(" "),fill:"#"+c.getHexString()});
+    }
+  });
+  polygons.sort((a,b)=>b.depth-a.depth);
+  return <AbsoluteFill style={{background:"linear-gradient(180deg,#9bcbd8 0%,#dce3cf 62%,#8eaa78 62%,#587c5b 100%)",overflow:"hidden"}}>
+    <svg width="100%" height="100%" viewBox="0 0 720 1280">
+      <circle cx="560" cy="190" r="62" fill="#fff0bd" opacity=".8"/>
+      <path d="M0 790 Q160 690 330 780 T720 760 L720 1280 L0 1280Z" fill="#789b70"/>
+      <path d="M0 930 Q180 860 360 930 T720 910 L720 1280 L0 1280Z" fill="#638660"/>
+      <path d="M0 1120 Q180 1080 360 1120 T720 1110" fill="none" stroke="#a9b98b" strokeWidth="10" opacity=".6"/>
+      {polygons.map((p,i)=><polygon key={i} points={p.points} fill={p.fill} stroke={p.fill} strokeWidth=".35"/>)}
+    </svg>
+    <div style={{position:"absolute",top:76,width:"100%",textAlign:"center",fontSize:20,letterSpacing:5,fontWeight:800,color:"#fff8e7",textShadow:"0 3px 10px #405c58"}}>KARAKTER MANUSIA 3D</div>
+    <div style={{position:"absolute",bottom:72,width:"100%",textAlign:"center",fontSize:17,letterSpacing:4,color:"#fff4dc",textShadow:"0 2px 8px #263b43"}}>ANIMASI BERJALAN</div>
+  </AbsoluteFill>;
+};
+
+\nexport const Root = () => (
   <>
     <Composition id="Judul" component={FarmerScene} durationInFrames={300} fps={30} width={720} height={1280}/>
-    <Composition id="Mobil" component={CarScene} durationInFrames={150} fps={30} width={720} height={1280}/>
+    <Composition id="Mobil" component={CarScene} durationInFrames={150} fps={30} width={720} height={1280}/>\n    <Composition id="Orang" component={HumanScene} durationInFrames={150} fps={30} width={720} height={1280}/>
   </>
 );
