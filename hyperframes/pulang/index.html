@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=720,height=1280">
+<title>Anak Ini, 3 Tahun Gak Pulang — Cinematic Motion Graphics</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#08111e;font-family:Inter,Arial,sans-serif;color:#f4ead8}
+#root{position:relative;width:720px;height:1280px;overflow:hidden;background:#08111e}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden}
+.bg{position:absolute;inset:-4%;transform:scale(1.05)}
+.grain{position:absolute;inset:0;opacity:.12;background-image:radial-gradient(#fff8 .6px,transparent .8px);background-size:5px 5px;pointer-events:none}
+.vignette{position:absolute;inset:0;background:linear-gradient(180deg,#06101a55,transparent 28%,#06101a22 58%,#06101aee)}
+.eyebrow{position:absolute;top:72px;left:58px;font:600 15px 'Courier New',monospace;letter-spacing:4px;color:#8ed7c7}
+.hook{position:absolute;top:190px;left:58px;right:48px;font-size:62px;line-height:.98;font-weight:900;letter-spacing:-2.5px;text-transform:uppercase}
+.hook em{font-style:normal;color:#e7bd7a}
+.copy{position:absolute;left:62px;right:62px;bottom:220px;font-size:27px;line-height:1.34;font-weight:650;text-shadow:0 3px 12px #0009}
+.copy .accent{color:#f1c985}
+.rule{position:absolute;left:62px;bottom:178px;width:0;height:4px;background:#e5bd79;border-radius:9px}
+.counter{position:absolute;right:58px;top:72px;font:14px 'Courier New',monospace;color:#c2d4cf;letter-spacing:2px}
+.layer{position:absolute;will-change:transform}
+.card{background:#101f2dce;border:1px solid #9bd9cc55;box-shadow:0 20px 60px #02081166;backdrop-filter:blur(8px);border-radius:18px}
+.tag{font:14px 'Courier New',monospace;letter-spacing:3px;color:#8ed7c7}
+.big-number{font-size:116px;font-weight:900;line-height:.85;color:#f0c47f;letter-spacing:-8px}
+.muted{color:#9db0b0}
+.scene-foot{position:absolute;bottom:72px;left:62px;right:62px;display:flex;justify-content:space-between;font:13px 'Courier New',monospace;letter-spacing:2px;color:#8fa5a4}
+.phone{width:245px;height:420px;border:9px solid #293c49;border-radius:34px;background:#0a1622;box-shadow:0 24px 55px #0008;padding:20px;position:absolute}
+.phone:before{content:"";position:absolute;top:8px;left:82px;width:64px;height:10px;border-radius:8px;background:#293c49}
+.phone-screen{height:100%;border-radius:18px;background:linear-gradient(160deg,#193548,#0d1b29);padding:34px 15px}
+.wave{height:48px;display:flex;align-items:center;gap:5px;justify-content:center}
+.wave i{display:block;width:4px;border-radius:4px;background:#75cabb}
+.figure{position:absolute;bottom:0;width:240px;height:570px}
+.figure .head{position:absolute;left:82px;top:0;width:76px;height:86px;border-radius:48% 48% 46% 46%;background:#9b7058}
+.figure .hair{position:absolute;left:75px;top:-8px;width:90px;height:52px;border-radius:55% 55% 20% 20%;background:#17191b}
+.figure .body{position:absolute;left:28px;top:82px;width:185px;height:310px;border-radius:85px 85px 12px 12px;background:#25394a}
+.figure.mother .head{background:#b98668}.figure.mother .hair{background:#b8b0a0}.figure.mother .body{background:#806b60}
+.window{position:absolute;left:0;right:0;top:0;height:65%;background:linear-gradient(180deg,#0c1a28,#182b36 70%,#273a3d)}
+.window:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 174px,#7d9b9a33 175px 178px)}
+.city{position:absolute;bottom:0;left:0;right:0;height:55%;background:linear-gradient(180deg,#162b39,#080f19)}
+.building{position:absolute;bottom:0;background:#132331;border:1px solid #40545a55}
+.street{position:absolute;bottom:0;left:-5%;width:110%;height:28%;background:linear-gradient(180deg,#1b2932,#070b12);transform:perspective(500px) rotateX(18deg)}
+.lamp{position:absolute;bottom:22%;width:7px;height:340px;background:#263943}
+.lamp:after{content:"";position:absolute;top:0;left:-22px;width:52px;height:25px;border-radius:50%;background:#f5c77d;box-shadow:0 0 50px 18px #e8b76b55}
+.bag{width:130px;height:145px;background:#8c694f;border-radius:8px 8px 26px 26px;position:absolute;bottom:0}
+.bag:before{content:"";position:absolute;left:34px;top:-24px;width:55px;height:40px;border:8px solid #8c694f;border-bottom:0;border-radius:30px 30px 0 0}
+.home{position:absolute;left:50px;right:50px;bottom:120px;height:590px;background:#c7a57d;border:12px solid #705541;border-radius:5px;box-shadow:0 35px 90px #0008}
+.home:before{content:"";position:absolute;left:-35px;top:-130px;width:calc(100% + 70px);height:150px;background:#8b5948;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.door{position:absolute;bottom:0;left:42%;width:180px;height:360px;background:#594537;border:8px solid #785c45;border-radius:8px 8px 0 0}
+.door:after{content:"";position:absolute;right:18px;top:180px;width:13px;height:13px;border-radius:50%;background:#d5b47c}
+.food{position:absolute;left:50%;bottom:125px;transform:translateX(-50%);width:330px;height:95px;border-radius:50%;background:#e8ddc6;box-shadow:0 14px 0 #8d7358}
+.food:after{content:"";position:absolute;inset:15px 25px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#d7a56d,#9e6847 65%,#684936)}
+</style>
+</head>
+<body>
+<div id="root">
+<section class="scene" id="s1" data-composition-id="main" data-start="0" data-duration="10" data-width="720" data-height="1280">
+ <div class="bg" style="background:radial-gradient(ellipse at 70% 35%,#28475a 0%,#142a3a 38%,#07111d 80%)"></div><div class="layer" style="right:-50px;top:230px;width:500px;height:500px;border:1px solid #83cdbb44;border-radius:50%" id="ring1"></div><div class="layer" style="right:10px;top:290px;width:380px;height:380px;border:1px solid #83cdbb33;border-radius:50%" id="ring2"></div>
+ <div class="eyebrow">SEBUAH CERITA TENTANG RUMAH</div><div class="counter">01 / 08</div>
+ <div class="hook" id="hook1">ANAK INI,<br><em>3 TAHUN</em><br>GAK PULANG.</div>
+ <div class="copy" id="copy1">Bukan karena dia gak kangen.<br><span class="accent">Tapi karena dia malu.</span></div><div class="rule" id="rule1"></div>
+ <div class="scene-foot"><span>JAUH DARI RUMAH</span><span>01 — PEMBUKA</span></div>
+</section>
+<section class="scene" id="s2" data-start="10" data-duration="10">
+ <div class="bg window" id="win2"></div><div class="city"></div>
+ <div class="layer" style="left:0;right:0;bottom:0;height:54%" id="city2">
+  <div class="building" style="left:0;width:120px;height:350px"></div><div class="building" style="left:135px;width:150px;height:480px"></div><div class="building" style="left:300px;width:125px;height:390px"></div><div class="building" style="left:445px;width:130px;height:520px"></div><div class="building" style="right:0;width:130px;height:420px"></div>
+ </div>
+ <div class="eyebrow">KOTA YANG TAK PERNAH TIDUR</div><div class="counter">02 / 08</div>
+ <div class="hook" id="hook2" style="top:175px;font-size:50px">KERJA APA SAJA.<br><em>ASAL BISA BERTAHAN.</em></div>
+ <div class="card layer" id="job1" style="left:55px;top:520px;width:265px;padding:25px"><div class="tag">PEKERJAAN 01</div><div style="font-size:29px;font-weight:800;margin-top:12px">KULI BANGUNAN</div><div class="muted" style="margin-top:8px">Tenaga jadi satu-satunya modal</div></div>
+ <div class="card layer" id="job2" style="right:55px;top:745px;width:265px;padding:25px"><div class="tag">PEKERJAAN 02</div><div style="font-size:29px;font-weight:800;margin-top:12px">CUCI MOTOR</div><div class="muted" style="margin-top:8px">Apa pun dikerjakan</div></div>
+ <div class="scene-foot"><span>MERANTAU SENDIRIAN</span><span>02 — PERJUANGAN</span></div>
+</section>
+<section class="scene" id="s3" data-start="20" data-duration="10">
+ <div class="bg" style="background:linear-gradient(180deg,#111f2c,#1c2a32 55%,#070d14)"></div><div class="street"></div>
+ <div class="layer" id="lamp3" style="left:80px;bottom:25%"><div class="lamp"></div></div>
+ <div class="layer" id="bag3" style="left:455px;bottom:26%"><div class="bag"></div></div>
+ <div class="eyebrow">MALAM YANG PANJANG</div><div class="counter">03 / 08</div>
+ <div class="hook" id="hook3" style="top:175px;font-size:52px">ADA MALAM,<br><em>DIA TIDUR DI EMPERAN.</em></div>
+ <div class="copy" id="copy3">Bukan karena ingin.<br>Uangnya bahkan gak cukup buat bayar kos.</div>
+ <div class="scene-foot"><span>TAK ADA TEMPAT PULANG</span><span>03 — TITIK RENDAH</span></div>
+</section>
+<section class="scene" id="s4" data-start="30" data-duration="10">
+ <div class="bg" style="background:radial-gradient(ellipse at 50% 42%,#244354,#0c1927 68%,#070e18)"></div>
+ <div class="phone layer" id="phone4" style="left:65px;top:380px;transform:rotate(-7deg)"><div class="phone-screen"><div class="tag">PANGGILAN MASUK</div><div style="font-size:24px;font-weight:800;margin-top:35px">IBU</div><div class="muted" style="margin-top:8px">00:43</div><div class="wave" style="margin-top:60px"><i style="height:20px"></i><i style="height:38px"></i><i style="height:26px"></i><i style="height:45px"></i><i style="height:18px"></i><i style="height:32px"></i></div><div style="text-align:center;margin-top:70px;color:#8ed7c7">● TERHUBUNG</div></div></div>
+ <div class="card layer" id="lie4" style="right:45px;top:545px;width:310px;padding:27px"><div class="tag">YANG DIA KATAKAN</div><div style="font-size:28px;line-height:1.25;font-weight:800;margin-top:20px">“Bu, aku baik-baik aja.”</div><div class="muted" style="margin-top:12px">“Di sini gajiku besar.”</div></div>
+ <div class="eyebrow">SUARA DI SEBERANG TELEPON</div><div class="counter">04 / 08</div>
+ <div class="copy" id="copy4" style="bottom:205px">Padahal saat itu,<br><span class="accent">dia sedang menahan lapar.</span></div>
+ <div class="scene-foot"><span>MENYEMBUNYIKAN KEADAAN</span><span>04 — KEBohONGAN KECIL</span></div>
+</section>
+<section class="scene" id="s5" data-start="40" data-duration="10">
+ <div class="bg" style="background:linear-gradient(150deg,#152d3a,#0a1724 68%,#060d16)"></div>
+ <div class="figure mother layer" id="mother5" style="left:365px;transform:scale(.9);transform-origin:bottom center"><div class="head"></div><div class="hair"></div><div class="body"></div></div>
+ <div class="card layer" id="quote5" style="left:48px;right:48px;top:260px;padding:38px 34px"><div class="tag">PESAN DARI IBU</div><div style="font-size:37px;line-height:1.2;font-weight:850;margin-top:25px">“Nak, pulang aja.”</div><div style="font-size:27px;line-height:1.38;margin-top:20px;color:#d5ded8">“Ibu gak butuh kamu sukses.<br><b style="color:#f0c47f">Ibu cuma butuh kamu pulang.</b>”</div></div>
+ <div class="eyebrow">SATU KALIMAT YANG MENGUBAH SEGALANYA</div><div class="counter">05 / 08</div>
+ <div class="scene-foot"><span>RUMAH MASIH MENUNGGU</span><span>05 — TITIK BALIK</span></div>
+</section>
+<section class="scene" id="s6" data-start="50" data-duration="10">
+ <div class="bg" style="background:radial-gradient(ellipse at 50% 65%,#3a4a4a,#172632 55%,#08121d)"></div>
+ <div class="layer" id="road6" style="position:absolute;bottom:-100px;left:0;width:100%;height:550px;background:linear-gradient(180deg,#26343a,#070d13);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)"></div>
+ <div class="layer" id="figure6" style="left:265px;bottom:220px;width:190px;height:450px"><div style="position:absolute;left:58px;top:0;width:72px;height:78px;border-radius:50%;background:#9d735d"></div><div style="position:absolute;left:20px;top:70px;width:150px;height:230px;background:#23394a;border-radius:65px 65px 5px 5px"></div></div>
+ <div class="eyebrow">DI PINGGIR JALAN, MALAM ITU</div><div class="counter">06 / 08</div>
+ <div class="hook" id="hook6" style="top:170px;font-size:55px;text-align:center">AKHIRNYA,<br><em>DIA MENANGIS.</em></div>
+ <div class="copy" id="copy6" style="text-align:center">Bukan karena kalah.<br>Tapi karena akhirnya berani pulang.</div>
+ <div class="scene-foot"><span>LANGKAH PERTAMA MENUJU RUMAH</span><span>06 — PELEPASAN</span></div>
+</section>
+<section class="scene" id="s7" data-start="60" data-duration="10">
+ <div class="bg" style="background:linear-gradient(180deg,#283f4b,#d0a879 70%,#8c6248)"></div>
+ <div class="layer" id="home7"><div class="home"><div class="door"></div></div></div>
+ <div class="layer" id="bag7" style="left:80px;bottom:130px"><div class="bag"></div></div>
+ <div class="eyebrow" style="color:#f8e6c8">PAGI SETELAH TIGA TAHUN</div><div class="counter">07 / 08</div>
+ <div class="hook" id="hook7" style="top:170px;font-size:53px">DIA PULANG.<br><em>HANYA BAWA TAS KECIL.</em></div>
+ <div class="copy" id="copy7" style="color:#fff4e2">Di rumah, ibunya sudah menyiapkan<br>sayur kesukaannya.</div>
+ <div class="scene-foot"><span>RUMAH YANG SAMA</span><span>07 — KEPULANGAN</span></div>
+</section>
+<section class="scene" id="s8" data-start="70" data-duration="10">
+ <div class="bg" style="background:radial-gradient(ellipse at 50% 70%,#785a43,#342f2b 48%,#101a22 100%)"></div>
+ <div class="layer" id="table8" style="left:80px;right:80px;bottom:160px;height:220px;background:linear-gradient(180deg,#8d684b,#503b30);border-radius:16px;box-shadow:0 30px 60px #0008"></div>
+ <div class="layer" id="food8"><div class="food"></div></div>
+ <div class="layer" id="steam8" style="left:300px;bottom:430px;width:120px;height:180px;border-left:3px solid #f3dfc0aa;border-radius:50%;filter:blur(5px)"></div>
+ <div class="eyebrow">YANG PALING DIRINDUKAN</div><div class="counter">08 / 08</div>
+ <div class="hook" id="hook8" style="top:150px;font-size:53px;text-align:center">KADANG,<br><em>YANG KITA CARI</em><br>CUMA PULANG.</div>
+ <div class="copy" id="copy8" style="bottom:200px;text-align:center;font-size:23px">Kalau kamu sedang jauh dari rumah,<br>kamu lagi di kota mana sekarang?</div>
+ <div class="scene-foot"><span>RUMAH SELALU PUNYA TEMPAT</span><span>AKHIR CERITA</span></div>
+</section>
+<div class="grain"></div><div class="vignette"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const show=(id,start,dur=10)=>{tl.set(id,{autoAlpha:1},start);};
+const enter=(id,vars,pos)=>tl.fromTo(id,vars.from,vars.to, pos);
+const scenes=[['#s1',0],['#s2',10],['#s3',20],['#s4',30],['#s5',40],['#s6',50],['#s7',60],['#s8',70]];
+scenes.forEach(([id,t])=>{show(id,t);tl.to(id,{autoAlpha:0,duration:.55,ease:'power1.inOut'},t+9.45);});
+tl.fromTo('#hook1',{y:55,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out'},.35)
+.fromTo('#copy1',{y:28,opacity:0},{y:0,opacity:1,duration:.7,ease:'power2.out'},1.45)
+.to('#rule1',{width:240,duration:.8,ease:'power2.inOut'},2.15)
+.to('#ring1',{rotation:28,scale:1.08,duration:9,ease:'none'},0)
+.to('#ring2',{rotation:-22,scale:1.12,duration:9,ease:'none'},0)
+.fromTo('#city2 .building',{y:80,opacity:0},{y:0,opacity:1,duration:1.1,stagger:.12,ease:'power3.out'},10.25)
+.fromTo('#hook2',{y:38,opacity:0},{y:0,opacity:1,duration:.8,ease:'power3.out'},10.45)
+.fromTo('#job1',{x:-100,opacity:0},{x:0,opacity:1,duration:.8,ease:'power3.out'},12.1)
+.fromTo('#job2',{x:100,opacity:0},{x:0,opacity:1,duration:.8,ease:'power3.out'},13.0)
+.to('#city2',{x:-35,duration:9,ease:'none'},10)
+.fromTo('#hook3',{y:35,opacity:0},{y:0,opacity:1,duration:.85,ease:'power3.out'},20.25)
+.fromTo('#lamp3',{y:40,opacity:0},{y:0,opacity:1,duration:1,ease:'power2.out'},21)
+.fromTo('#bag3',{y:25,opacity:0},{y:0,opacity:1,duration:.8,ease:'power2.out'},22)
+.fromTo('#copy3',{y:25,opacity:0},{y:0,opacity:1,duration:.7},24)
+.fromTo('#phone4',{y:70,opacity:0,rotation:-15},{y:0,opacity:1,rotation:-7,duration:1,ease:'power3.out'},30.3)
+.fromTo('#lie4',{x:75,opacity:0},{x:0,opacity:1,duration:.8,ease:'power3.out'},31.1)
+.fromTo('#copy4',{y:25,opacity:0},{y:0,opacity:1,duration:.8},34)
+.fromTo('#quote5',{y:45,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out'},40.3)
+.fromTo('#mother5',{y:60,opacity:0},{y:0,opacity:1,duration:1.1,ease:'power2.out'},41.1)
+.to('#mother5',{x:-18,duration:5,ease:'sine.inOut'},44)
+.fromTo('#hook6',{scale:1.08,opacity:0},{scale:1,opacity:1,duration:1,ease:'power3.out'},50.35)
+.fromTo('#figure6',{y:35,opacity:0},{y:0,opacity:1,duration:1},51.2)
+.fromTo('#copy6',{y:25,opacity:0},{y:0,opacity:1,duration:.8},54)
+.fromTo('#home7',{y:80,scale:1.05,opacity:0},{y:0,scale:1,opacity:1,duration:1.2,ease:'power3.out'},60.2)
+.fromTo('#hook7',{y:35,opacity:0},{y:0,opacity:1,duration:.8},61)
+.fromTo('#bag7',{x:-50,opacity:0},{x:0,opacity:1,duration:.8,ease:'power2.out'},63)
+.fromTo('#copy7',{y:25,opacity:0},{y:0,opacity:1,duration:.7},65)
+.fromTo('#hook8',{y:35,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out'},70.3)
+.fromTo('#table8',{y:50,opacity:0},{y:0,opacity:1,duration:1,ease:'power2.out'},72)
+.fromTo('#food8',{y:30,opacity:0},{y:0,opacity:1,duration:.8,ease:'power2.out'},73)
+.fromTo('#steam8',{y:0,opacity:0},{y:-18,opacity:.5,duration:2,repeat:2,yoyo:true,ease:'sine.inOut'},74)
+.fromTo('#copy8',{y:22,opacity:0},{y:0,opacity:1,duration:.8},76);
+window.__timelines=window.__timelines||{};window.__timelines.main=tl;tl.seek(0);
+</script>
+</body></html>
