@@ -40,12 +40,16 @@ jobs:
       - name: Render moving car animation
         working-directory: hyperframes/car
         run: npx hyperframes render -o ../../out/hyperframes-car-drive.mp4
+      - name: Render warung storytelling intro
+        working-directory: hyperframes/warung
+        run: npx hyperframes render -o ../../out/hyperframes-warung-intro.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: hyperframes-motion-tests
           path: |
             out/hyperframes-navy-teal.mp4
             out/hyperframes-car-drive.mp4
+            out/hyperframes-warung-intro.mp4
 
   build:
     needs: render-hyperframes
@@ -68,6 +72,10 @@ jobs:
         with:
           name: hyperframes-motion-tests
           path: out/hyperframes/
+      - name: Prepare HyperFrames intro for Remotion
+        run: |
+          mkdir -p public
+          cp out/hyperframes/hyperframes-warung-intro.mp4 public/hyperframes-warung.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: animation-studio-and-video
