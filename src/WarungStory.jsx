@@ -60,13 +60,13 @@ const ShopBackground=({busy=false})=><svg viewBox="0 0 720 1280" width="100%" he
 const StoryScene=({index})=>{
   const f=useCurrentFrame();
   const local=f;
-  const fade=interpolate(local,[0,18,250,285],[0,1,1,0],clamp);
+  const fade=interpolate(local,[0,18,220,239],[0,1,1,0],clamp);
   const bob=Math.sin(local*.09)*5;
   const caption=captions[index];
   const busy=index>=6;
   return <AbsoluteFill style={{background:'#182c35',opacity:fade}}>
     <ShopBackground busy={busy}/>
-    {index===0&&<><Mother x={500} scale={.82}/><g/><text x="360" y="170" textAnchor="middle" fill="#fff6df" fontSize="42" fontWeight="bold">HANYA DUA PEMBELI</text></>}
+    <svg viewBox="0 0 720 1280" width="100%" height="100%" style={{position:"absolute",inset:0}}>{index===0&&<><Mother x={500} scale={.82}/><text x="360" y="170" textAnchor="middle" fill="#fff6df" fontSize="42" fontWeight="bold">HANYA DUA PEMBELI</text></>}
     {index===1&&<><Mother x={500} cry/><g transform="translate(165 830)"><rect x="-95" y="-25" width="190" height="115" rx="14" fill="#f5e6c8" stroke="#79533e" strokeWidth="7"/><text x="0" y="20" textAnchor="middle" fill="#5e4738" fontSize="25">UANG TERSISA</text><text x="0" y="62" textAnchor="middle" fill="#9d4f40" fontSize="30" fontWeight="bold">3 HARI</text></g></>}
     {index===2&&<><Mother x={500}/><g transform={`translate(230 ${bob})`}><Child x={0} y={0}/></g><path d="M260 930 Q350 880 430 930" fill="none" stroke="#d7b783" strokeWidth="8" strokeDasharray="10 12"/></>}
     {index===3&&<><Mother x={500} smile/><Child x={230} y={0}/><g transform="translate(340 830)"><ellipse cx="0" cy="0" rx="55" ry="22" fill="#d78b3f"/><path d="M-25 -8 Q0 -35 25 -8" fill="#f0b65d"/></g><path d="M270 540 Q390 480 450 540" fill="none" stroke="#fff2d7" strokeWidth="5" strokeDasharray="9 10"/></>}
@@ -75,7 +75,7 @@ const StoryScene=({index})=>{
     {index===6&&<><Mother x={500} smile/>{Array.from({length:8},(_,i)=><Child key={i} x={42+i*88} y={i%2?0:35} scale={.58} shirt={['#477f9b','#b16c52','#66845f','#a58a4e'][i%4]}/> )}<text x="360" y="240" textAnchor="middle" fill="#fff8e6" fontSize="45" fontWeight="bold">RAMAI SAMPAI JALAN!</text></>}
     {index===7&&<><Mother x={360} cry scale={1.18}/><path d="M300 530 Q360 490 420 530" stroke="#fff0d8" strokeWidth="7" fill="none"/></>}
     {index===8&&<><Mother x={500} smile/><Child x={225} y={0}/><text x="360" y="250" textAnchor="middle" fill="#fff8e6" fontSize="44" fontWeight="bold">JANGAN MENYERAH</text></>}
-    {index===9&&<><Mother x={500} smile/><Child x={220} y={0}/><rect x="110" y="300" width="500" height="100" rx="24" fill="#fff1d6" opacity=".94"/><text x="360" y="365" textAnchor="middle" fill="#79503d" fontSize="36" fontWeight="bold">CERITAKAN DI KOMENTAR</text></>}
+    {index===9&&<><Mother x={500} smile/><Child x={220} y={0}/><rect x="110" y="300" width="500" height="100" rx="24" fill="#fff1d6" opacity=".94"/><text x="360" y="365" textAnchor="middle" fill="#79503d" fontSize="36" fontWeight="bold">CERITAKAN DI KOMENTAR</text></>}</svg>
     <AbsoluteFill style={{justifyContent:'flex-end',padding:'0 42px 80px',background:'linear-gradient(transparent 55%,rgba(13,28,34,.88))'}}>
       <div style={{color:'#fff5df',fontFamily:'Arial,sans-serif',fontSize:29,fontWeight:700,lineHeight:1.28,textAlign:'center',whiteSpace:'pre-line',textShadow:'0 3px 8px #172b32',padding:'0 4px'}}>{caption}</div>
       <div style={{margin:'22px auto 0',width:82,height:5,borderRadius:9,background:'#e8bd79'}}/>
@@ -87,7 +87,7 @@ export const WarungStory=()=>{
   const frame=useCurrentFrame();
   const fps=30;
   const intro=180;
-  const chapter=270;
+  const chapter=240;
   const idx=Math.min(9,Math.floor(Math.max(0,frame-intro)/chapter));
   return <AbsoluteFill style={{background:'#172b32'}}>
     <Audio src={staticFile('bgm.wav')} volume={0.22}/>
