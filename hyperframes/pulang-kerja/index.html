@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=1080, height=1920"/>
+<title>Pulang Kerja, Kepala Masih di Kantor — Shorts v3 (siluet senja)</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1d0d24;
+  font-family:"Noto Sans","Segoe UI",Arial,sans-serif}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#cam{position:absolute;inset:-44px;will-change:transform}
+/* ---- dusk sky: orange -> deep purple, from the theme ---- */
+#sky{position:absolute;inset:0;background:linear-gradient(180deg,
+  #221038 0%,#471e4e 24%,#8a3150 44%,#d95d39 59%,#f59a44 70%,#f9c65f 77%,
+  #a55a30 81%,#2a140f 100%)}
+#dusk{position:absolute;inset:0;opacity:0;
+  background:linear-gradient(180deg,rgba(24,10,48,.85),rgba(40,14,54,.35) 55%,rgba(60,20,40,0) 80%)}
+#sunGlow{position:absolute;left:210px;top:760px;width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,240,196,.95) 0%,rgba(255,190,92,.75) 34%,rgba(255,140,60,0) 68%)}
+#sun{position:absolute;left:390px;top:940px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,#fff6d8 0%,#ffd98a 72%,#ffb45e 100%)}
+.star{position:absolute;border-radius:50%;background:#ffeec9;opacity:0}
+.cloud{position:absolute;height:38px;border-radius:40px;filter:blur(13px)}
+.layer{position:absolute;left:0;bottom:0;width:2400px;height:1920px;will-change:transform}
+.house{position:absolute;bottom:452px}
+.house .walls{position:absolute;inset:0}
+.house .roof{position:absolute;left:-34px;right:-34px;top:-86px;height:96px;
+  clip-path:polygon(4% 100%,50% 0,96% 100%)}
+#far .walls{background:#55264b}#far .roof{background:#3d1a3c}
+#mid .walls{background:#2c1230}#mid .roof{background:#1d0b24}
+.win{position:absolute;width:46px;height:64px;border-radius:4px;background:#6b3a4a}
+#mid .win{width:56px;height:78px}
+.pole{position:absolute;bottom:438px;width:15px;height:660px;background:#1a0a20;border-radius:7px}
+.pole:before{content:"";position:absolute;top:26px;left:-52px;width:118px;height:13px;
+  background:#1a0a20;border-radius:6px}
+#cables{position:absolute;left:0;top:0;width:2400px;height:1920px}
+#ground{position:absolute;left:0;right:0;bottom:0;height:472px;
+  background:linear-gradient(180deg,#542a18 0%,#33180f 34%,#1a0b10 100%)}
+#path{position:absolute;left:120px;right:120px;bottom:0;height:472px;
+  background:linear-gradient(180deg,rgba(255,196,116,.42),rgba(150,84,40,.10));
+  clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.fence{position:absolute;bottom:386px;width:2400px;height:72px;opacity:.88;
+  background:repeating-linear-gradient(90deg,#140714 0 15px,transparent 15px 66px)}
+.fence:before{content:"";position:absolute;top:26px;left:0;width:2400px;height:12px;background:#140714}
+.lampPost{position:absolute;bottom:398px;width:14px;height:500px;background:#140714;border-radius:7px}
+.lampGlow{position:absolute;top:-34px;left:-27px;width:68px;height:68px;border-radius:50%;
+  background:#ffe9ad;opacity:0;box-shadow:0 0 84px 34px rgba(255,212,112,.55)}
+.plant{position:absolute;bottom:384px;width:190px;height:104px}
+.plant b{position:absolute;bottom:0;left:0;width:190px;height:84px;background:#12060f;border-radius:50%}
+.plant s{position:absolute;bottom:34px;left:38px;width:124px;height:76px;background:#170a18;border-radius:50%;text-decoration:none}
+.bird{position:absolute;width:84px;opacity:0}
+/* ---- interior: window light + one hanging lamp, nothing else ---- */
+#room{position:absolute;inset:0;opacity:0;z-index:8}
+#wall{position:absolute;inset:0;background:linear-gradient(180deg,#3a1c32 0%,#552b22 58%,#3a1c14 72%,#241009 100%)}
+#floor{position:absolute;left:0;right:0;bottom:0;height:580px;
+  background:linear-gradient(180deg,#3a1e10,#1c0d08 78%)}
+#baseboard{position:absolute;left:0;right:0;bottom:572px;height:16px;background:#200f08}
+#winLight{position:absolute;left:90px;top:960px;width:640px;height:560px;opacity:.16;filter:blur(14px);
+  background:linear-gradient(180deg,rgba(255,170,80,.85),rgba(255,170,80,0));
+  clip-path:polygon(4% 0,66% 0,100% 100%,0 100%)}
+#rug{position:absolute;left:140px;bottom:338px;width:800px;height:240px;border-radius:50%;
+  background:#6e3524;opacity:.75}
+#rug:before{content:"";position:absolute;inset:26px 44px;border-radius:50%;
+  border:8px solid rgba(255,210,140,.35)}
+#hanglamp{position:absolute;left:782px;top:330px;width:170px;height:340px;z-index:9}
+#hanglamp .cord{position:absolute;left:82px;top:0;width:7px;height:210px;background:#170a10}
+#hanglamp .shade{position:absolute;left:15px;top:196px;width:140px;height:84px;background:#241016;
+  clip-path:polygon(34% 0,66% 0,100% 100%,0 100%)}
+#lampBulb{position:absolute;left:52px;top:262px;width:66px;height:66px;border-radius:50%;
+  background:#ffe9ad;box-shadow:0 0 110px 52px rgba(255,205,110,.5)}
+#lampCone{position:absolute;left:600px;top:610px;width:540px;height:820px;opacity:.11;filter:blur(16px);z-index:8;
+  background:linear-gradient(180deg,rgba(255,205,120,.9),rgba(255,205,120,0));
+  clip-path:polygon(43% 0,57% 0,100% 100%,0 100%)}
+.wstar{fill:#ffeec9;opacity:0}
+/* ---- characters: one dark colour, thin orange rim ---- */
+#walker{position:absolute;left:300px;bottom:352px;width:460px;z-index:12}
+#sitter{position:absolute;left:240px;bottom:414px;width:600px;z-index:12;opacity:0}
+#kid{position:absolute;right:104px;bottom:424px;width:272px;z-index:12;opacity:0}
+#plate{position:absolute;left:322px;bottom:512px;width:178px;height:50px;border-radius:50%;
+  background:#e9d3ae;opacity:0;z-index:13;box-shadow:0 14px 26px rgba(0,0,0,.45)}
+#plate:before{content:"";position:absolute;inset:10px 30px;border-radius:50%;
+  background:radial-gradient(ellipse,#eebd7e,#c9823f)}
+.steam{position:absolute;bottom:578px;width:46px;height:130px;opacity:0;z-index:13}
+#phone{position:absolute;right:226px;bottom:486px;width:86px;height:154px;border-radius:18px;
+  background:#12090f;border:6px solid #3a2430;opacity:0;z-index:14;
+  box-shadow:0 0 40px rgba(255,220,150,.4)}
+#phoneScreen{position:absolute;inset:10px;border-radius:10px;
+  background:linear-gradient(180deg,#ffe9bb,#e8933c)}
+/* ---- thought bubbles: soft white circles ---- */
+.bubble{position:absolute;z-index:20;opacity:0;text-align:center;
+  background:radial-gradient(circle at 38% 32%,#fffdf6,#f3e2c8 78%);
+  color:#5a2d3a;font-size:46px;font-weight:900;letter-spacing:.01em;
+  padding:40px 46px;border-radius:50%;
+  box-shadow:0 24px 50px rgba(20,6,16,.5)}
+.bubble:after{content:"";position:absolute;bottom:-26px;left:44%;width:34px;height:34px;
+  border-radius:50%;background:#f7ead2}
+.bubble:before{content:"";position:absolute;bottom:-54px;left:50%;width:19px;height:19px;
+  border-radius:50%;background:#f7ead2}
+#bub1{left:112px;top:730px}
+#bub2{right:112px;top:756px}
+#bub3{left:352px;top:556px}
+.dust{position:absolute;border-radius:50%;background:#ffe9ad;opacity:0;z-index:22;
+  box-shadow:0 0 18px rgba(255,224,150,.95)}
+#vignette{position:absolute;inset:0;z-index:28;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 54%,rgba(18,5,10,.48) 100%)}
+.brand{position:absolute;top:42px;left:0;right:0;text-align:center;font-size:29px;
+  font-weight:800;letter-spacing:.44em;color:rgba(255,240,215,.92);z-index:40;
+  text-shadow:0 3px 14px rgba(0,0,0,.65)}
+.txt{position:absolute;inset:0;z-index:30;pointer-events:none}
+.plines{position:absolute;top:108px;left:40px;right:40px;text-align:center}
+.line{font-size:70px;font-weight:900;color:#fff8ec;line-height:1.18;white-space:nowrap;
+  text-shadow:0 6px 28px rgba(30,8,20,.9)}
+.line.long{font-size:62px}
+.line.acc{color:#ffd166}
+.sub{position:absolute;left:70px;right:70px;bottom:176px;text-align:center;
+  font-size:38px;font-weight:700;color:#fff;line-height:1.32;
+  background:rgba(30,12,22,.84);border:2px solid rgba(255,180,90,.45);
+  border-radius:28px;padding:20px 28px}
+audio{display:none}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="47.95"
+     data-width="1080" data-height="1920">
+<div id="cam">
+  <div id="sky"></div>
+  <div class="star" style="left:61px;top:183px;width:3px;height:3px"></div><div class="star" style="left:234px;top:280px;width:5px;height:5px"></div><div class="star" style="left:407px;top:377px;width:7px;height:7px"></div><div class="star" style="left:580px;top:474px;width:4px;height:4px"></div><div class="star" style="left:753px;top:571px;width:6px;height:6px"></div><div class="star" style="left:926px;top:28px;width:3px;height:3px"></div><div class="star" style="left:59px;top:125px;width:5px;height:5px"></div><div class="star" style="left:232px;top:222px;width:7px;height:7px"></div><div class="star" style="left:405px;top:319px;width:4px;height:4px"></div><div class="star" style="left:578px;top:416px;width:6px;height:6px"></div><div class="star" style="left:751px;top:513px;width:3px;height:3px"></div><div class="star" style="left:924px;top:610px;width:5px;height:5px"></div><div class="star" style="left:57px;top:67px;width:7px;height:7px"></div><div class="star" style="left:230px;top:164px;width:4px;height:4px"></div><div class="star" style="left:403px;top:261px;width:6px;height:6px"></div><div class="star" style="left:576px;top:358px;width:3px;height:3px"></div><div class="star" style="left:749px;top:455px;width:5px;height:5px"></div><div class="star" style="left:922px;top:552px;width:7px;height:7px"></div><div class="star" style="left:55px;top:9px;width:4px;height:4px"></div><div class="star" style="left:228px;top:106px;width:6px;height:6px"></div><div class="star" style="left:401px;top:203px;width:3px;height:3px"></div><div class="star" style="left:574px;top:300px;width:5px;height:5px"></div><div class="star" style="left:747px;top:397px;width:7px;height:7px"></div><div class="star" style="left:920px;top:494px;width:4px;height:4px"></div><div class="star" style="left:53px;top:591px;width:6px;height:6px"></div><div class="star" style="left:226px;top:48px;width:3px;height:3px"></div><div class="star" style="left:399px;top:145px;width:5px;height:5px"></div><div class="star" style="left:572px;top:242px;width:7px;height:7px"></div><div class="star" style="left:745px;top:339px;width:4px;height:4px"></div><div class="star" style="left:918px;top:436px;width:6px;height:6px"></div><div class="star" style="left:51px;top:533px;width:3px;height:3px"></div><div class="star" style="left:224px;top:630px;width:5px;height:5px"></div><div class="star" style="left:397px;top:87px;width:7px;height:7px"></div><div class="star" style="left:570px;top:184px;width:4px;height:4px"></div><div class="star" style="left:743px;top:281px;width:6px;height:6px"></div><div class="star" style="left:916px;top:378px;width:3px;height:3px"></div><div class="star" style="left:49px;top:475px;width:5px;height:5px"></div><div class="star" style="left:222px;top:572px;width:7px;height:7px"></div><div class="star" style="left:395px;top:29px;width:4px;height:4px"></div><div class="star" style="left:568px;top:126px;width:6px;height:6px"></div><div class="star" style="left:741px;top:223px;width:3px;height:3px"></div><div class="star" style="left:914px;top:320px;width:5px;height:5px"></div><div class="star" style="left:47px;top:417px;width:7px;height:7px"></div><div class="star" style="left:220px;top:514px;width:4px;height:4px"></div><div class="star" style="left:393px;top:611px;width:6px;height:6px"></div><div class="star" style="left:566px;top:68px;width:3px;height:3px"></div>
+  <div id="sunGlow"></div><div id="sun"></div>
+  <div class="cloud" style="left:40px;top:600px;width:440px;background:rgba(255,176,120,.34)"></div>
+  <div class="cloud" style="left:560px;top:726px;width:520px;background:rgba(255,150,110,.28)"></div>
+  <div class="cloud" style="left:150px;top:858px;width:380px;background:rgba(120,50,80,.4)"></div>
+  <svg class="bird" id="bird0" viewBox="0 0 90 40"><path d="M4 26 Q24 6 45 24 Q66 6 86 26" stroke="#2a1230" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+  <svg class="bird" id="bird1" viewBox="0 0 90 40"><path d="M4 26 Q24 6 45 24 Q66 6 86 26" stroke="#2a1230" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+  <svg class="bird" id="bird2" viewBox="0 0 90 40"><path d="M4 26 Q24 6 45 24 Q66 6 86 26" stroke="#2a1230" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+
+  <div class="layer" id="far"><div class="house" style="left:-80px;width:360px;height:340px"><div class="walls"></div><div class="roof"></div><div class="win winF" style="left:70px;top:140px"></div><div class="win winF" style="left:210px;top:220px"></div></div><div class="house" style="left:430px;width:300px;height:270px"><div class="walls"></div><div class="roof"></div><div class="win winF" style="left:110px;top:120px"></div></div><div class="house" style="left:880px;width:360px;height:380px"><div class="walls"></div><div class="roof"></div><div class="win winF" style="left:80px;top:160px"></div><div class="win winF" style="left:230px;top:260px"></div></div><div class="house" style="left:1390px;width:320px;height:300px"><div class="walls"></div><div class="roof"></div><div class="win winF" style="left:120px;top:140px"></div></div><div class="house" style="left:1860px;width:360px;height:360px"><div class="walls"></div><div class="roof"></div><div class="win winF" style="left:90px;top:170px"></div><div class="win winF" style="left:220px;top:260px"></div></div></div>
+  <div id="ground"></div><div id="path"></div>
+  <div class="layer" id="mid">
+    <svg id="cables" viewBox="0 0 2400 1920">
+      <path d="M-40 800 Q340 920 720 806 Q1100 920 1480 806 Q1860 920 2240 806 L2460 850"
+            stroke="#1a0a20" stroke-width="6" fill="none"/>
+      <path d="M-40 856 Q340 966 720 862 Q1100 966 1480 862 Q1860 966 2240 862 L2460 902"
+            stroke="#1a0a20" stroke-width="5" fill="none" opacity=".8"/>
+    </svg>
+    <div class="house" style="left:-150px;width:410px;height:560px"><div class="walls"></div><div class="roof"></div><div class="win winM" style="left:90px;top:210px"></div><div class="win winM" style="left:255px;top:380px"></div></div><div class="house" style="left:830px;width:450px;height:610px"><div class="walls"></div><div class="roof"></div><div class="win winM" style="left:110px;top:250px"></div><div class="win winM" style="left:295px;top:420px"></div></div><div class="house" style="left:1690px;width:440px;height:560px"><div class="walls"></div><div class="roof"></div><div class="win winM" style="left:100px;top:230px"></div><div class="win winM" style="left:270px;top:390px"></div></div>
+    <div class="pole" style="left:706px"></div>
+    <div class="pole" style="left:1466px"></div>
+    <div class="pole" style="left:2226px"></div>
+  </div>
+  <div class="layer" id="near">
+    <div class="fence"></div>
+    <div class="lampPost" style="left:170px"><div class="lampGlow"></div></div>
+    <div class="lampPost" style="left:920px"><div class="lampGlow"></div></div>
+    <div class="lampPost" style="left:1670px"><div class="lampGlow"></div></div>
+    <div class="plant" style="left:520px"><b></b><s></s></div>
+    <div class="plant" style="left:1280px"><b></b><s></s></div>
+    <div class="plant" style="left:2030px"><b></b><s></s></div>
+  </div>
+  <div id="dusk"></div>
+
+  <!-- interior -->
+  <div id="room">
+    <div id="wall"></div><div id="floor"></div><div id="baseboard"></div>
+    <svg viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px">
+      <defs>
+        <linearGradient id="duskWin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2c1547"/><stop offset=".48" stop-color="#8a3150"/>
+          <stop offset=".78" stop-color="#e07a3a"/><stop offset="1" stop-color="#f9c65f"/>
+        </linearGradient>
+        <clipPath id="winClip"><rect x="96" y="436" width="418" height="548" rx="16"/></clipPath>
+      </defs>
+      <g clip-path="url(#winClip)">
+        <rect x="96" y="436" width="418" height="548" fill="url(#duskWin)"/>
+        <circle class="wstar" cx="110" cy="450" r="3"/><circle class="wstar" cx="247" cy="533" r="4"/><circle class="wstar" cx="384" cy="616" r="5"/><circle class="wstar" cx="131" cy="699" r="6"/><circle class="wstar" cx="268" cy="482" r="3"/><circle class="wstar" cx="405" cy="565" r="4"/><circle class="wstar" cx="152" cy="648" r="5"/><circle class="wstar" cx="289" cy="731" r="6"/><circle class="wstar" cx="426" cy="514" r="3"/><circle class="wstar" cx="173" cy="597" r="4"/><circle class="wstar" cx="310" cy="680" r="5"/><circle class="wstar" cx="447" cy="463" r="6"/><circle class="wstar" cx="194" cy="546" r="3"/><circle class="wstar" cx="331" cy="629" r="4"/><circle class="wstar" cx="468" cy="712" r="5"/><circle class="wstar" cx="215" cy="495" r="6"/><circle class="wstar" cx="352" cy="578" r="3"/><circle class="wstar" cx="489" cy="661" r="4"/><circle class="wstar" cx="236" cy="744" r="5"/><circle class="wstar" cx="373" cy="527" r="6"/><circle class="wstar" cx="120" cy="610" r="3"/><circle class="wstar" cx="257" cy="693" r="4"/><circle class="wstar" cx="394" cy="476" r="5"/><circle class="wstar" cx="141" cy="559" r="6"/><circle class="wstar" cx="278" cy="642" r="3"/><circle class="wstar" cx="415" cy="725" r="4"/>
+        <circle id="winSun" cx="392" cy="918" r="86" fill="#ffd98a"/>
+        <path d="M96 984 L96 900 L190 852 L286 900 L286 984 L380 984 L380 884 L452 838 L514 884 L514 984 Z"
+              fill="#2c1230"/>
+        <path d="M150 852 v-70 M150 796 L118 762 M150 796 L182 762 M150 816 L126 788 M150 816 L174 788" stroke="#2c1230" stroke-width="8" stroke-linecap="round" fill="none"/>
+      </g>
+      <rect x="96" y="436" width="418" height="548" rx="16" fill="none"
+            stroke="#1d0b16" stroke-width="20"/>
+      <path d="M305 436 V984 M96 710 H514" stroke="#1d0b16" stroke-width="14"/>
+      <rect x="72" y="984" width="466" height="24" rx="9" fill="#1d0b16"/>
+    </svg>
+    <div id="winLight"></div>
+    <div id="rug"></div>
+    <div id="lampCone"></div>
+    <div id="hanglamp"><div class="cord"></div><div class="shade"></div><div id="lampBulb"></div></div>
+  </div>
+
+  <!-- WALKER: clean silhouette, two simple legs, no joints -->
+  <svg id="walker" viewBox="0 0 460 620">
+    <ellipse id="wshadow" cx="238" cy="592" rx="128" ry="17" fill="rgba(12,4,10,.5)"/>
+    <g id="armFar">
+      <path d="M296 238 L320 352" stroke="#33183d" stroke-width="38" stroke-linecap="round"/>
+    </g>
+    <g id="legFar">
+      <path d="M222 372 L212 548" stroke="#33183d" stroke-width="52" stroke-linecap="round"/>
+      <path d="M208 560 L262 564" stroke="#24102c" stroke-width="30" stroke-linecap="round"/>
+    </g>
+    <g id="bag">
+      <path d="M288 214 L196 352" stroke="#12060f" stroke-width="15" stroke-linecap="round"/>
+      <rect x="112" y="344" width="134" height="154" rx="28" fill="#150818"
+            stroke="rgba(255,160,79,.55)" stroke-width="3"/>
+      <path d="M112 398 h134" stroke="rgba(255,160,79,.4)" stroke-width="5"/>
+    </g>
+    <path d="M188 388 Q176 256 214 206 Q244 172 294 184 Q332 194 328 254 L314 388
+             Q252 410 188 388Z" fill="#1c0b24"/>
+    <path d="M328 254 L314 388" stroke="rgba(255,160,79,.75)" stroke-width="5"
+          fill="none" stroke-linecap="round"/>
+    <g id="legNear">
+      <path d="M262 378 L268 550" stroke="#180a20" stroke-width="54" stroke-linecap="round"/>
+      <path d="M288 396 L292 536" stroke="rgba(255,160,79,.55)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M264 562 L322 566" stroke="#100614" stroke-width="31" stroke-linecap="round"/>
+    </g>
+    <g id="armNear">
+      <path d="M272 242 L246 396" stroke="#180a20" stroke-width="44" stroke-linecap="round"/>
+    </g>
+    <g id="whead">
+      <rect x="282" y="156" width="44" height="58" rx="17" fill="#1c0b24"/>
+      <circle cx="316" cy="118" r="75" fill="#1c0b24"/>
+      <circle cx="384" cy="136" r="17" fill="#1c0b24"/>
+      <path d="M344 54 A75 75 0 0 1 390 146" stroke="rgba(255,160,79,.85)"
+            stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <!-- SITTER: cross-legged silhouette, breathing -->
+  <svg id="sitter" viewBox="0 0 560 560">
+    <ellipse cx="280" cy="528" rx="212" ry="24" fill="rgba(12,4,10,.5)"/>
+    <g id="sBreath">
+      <path d="M52 508 Q150 418 280 456 Q410 418 508 508 Q420 548 280 534
+               Q140 548 52 508Z" fill="#180a20"/>
+      <ellipse cx="150" cy="500" rx="52" ry="24" fill="#200e2a"/>
+      <ellipse cx="410" cy="500" rx="52" ry="24" fill="#200e2a"/>
+      <g id="sPress">
+        <path d="M166 478 L178 300 Q182 238 238 224 Q280 214 322 224 Q378 238 382 300
+                 L394 478 Q280 508 166 478Z" fill="#1e0c26"/>
+        <path d="M382 300 L394 478" stroke="rgba(255,160,79,.6)" stroke-width="5"
+              fill="none" stroke-linecap="round"/>
+        <path d="M202 296 L140 458" stroke="#2e1638" stroke-width="44" stroke-linecap="round"/>
+        <path d="M358 296 L420 458" stroke="#2e1638" stroke-width="44" stroke-linecap="round"/>
+      </g>
+      <g id="sHead">
+        <rect x="258" y="182" width="44" height="56" rx="17" fill="#1e0c26"/>
+        <circle cx="280" cy="122" r="84" fill="#1e0c26"/>
+        <path d="M198 112 Q206 40 280 38 Q354 40 362 112 Q326 72 280 70 Q234 72 198 112Z" fill="#12060f"/>
+        <circle cx="198" cy="136" r="16" fill="#1e0c26"/>
+        <circle cx="362" cy="136" r="16" fill="#1e0c26"/>
+        <path d="M316 50 A84 84 0 0 1 362 150" stroke="rgba(255,160,79,.8)"
+              stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- KID: small silhouette beside him (sentence 5) -->
+  <svg id="kid" viewBox="0 0 260 380">
+    <ellipse cx="130" cy="360" rx="96" ry="15" fill="rgba(12,4,10,.45)"/>
+    <path d="M28 344 Q78 284 130 306 Q182 284 232 344 Q178 368 130 358
+             Q82 368 28 344Z" fill="#2e183c"/>
+    <path d="M74 322 L88 204 Q94 168 130 166 Q166 168 172 204 L186 322
+             Q130 338 74 322Z" fill="#2e183c"/>
+    <path d="M92 216 L58 306" stroke="#2e183c" stroke-width="34" stroke-linecap="round"/>
+    <g id="kArm">
+      <path d="M168 214 L214 140" stroke="#2e183c" stroke-width="34" stroke-linecap="round"/>
+    </g>
+    <g id="kHead">
+      <circle cx="130" cy="102" r="62" fill="#2e183c"/>
+      <path d="M158 48 A62 62 0 0 1 190 122" stroke="rgba(255,160,79,.7)"
+            stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <div id="plate"></div>
+  <svg class="steam" style="left:362px" viewBox="0 0 46 130">
+    <path d="M23 128 Q6 92 23 62 Q40 32 23 4" stroke="rgba(255,246,228,.8)"
+          stroke-width="11" fill="none" stroke-linecap="round"/></svg>
+  <svg class="steam" style="left:420px" viewBox="0 0 46 130">
+    <path d="M23 128 Q40 92 23 62 Q6 32 23 4" stroke="rgba(255,246,228,.8)"
+          stroke-width="11" fill="none" stroke-linecap="round"/></svg>
+  <div id="phone"><div id="phoneScreen"></div></div>
+
+  <div class="bubble" id="bub1">deadline</div>
+  <div class="bubble" id="bub2">bos</div>
+  <div class="bubble" id="bub3">besok</div>
+  <div class="dust" style="left:570px;top:800px;width:5px;height:5px"></div><div class="dust" style="left:484px;top:834px;width:12px;height:12px"></div><div class="dust" style="left:550px;top:719px;width:9px;height:9px"></div><div class="dust" style="left:644px;top:889px;width:6px;height:6px"></div><div class="dust" style="left:326px;top:775px;width:13px;height:13px"></div><div class="dust" style="left:763px;top:707px;width:10px;height:10px"></div><div class="dust" style="left:460px;top:998px;width:7px;height:7px"></div><div class="dust" style="left:513px;top:766px;width:14px;height:14px"></div><div class="dust" style="left:639px;top:823px;width:11px;height:11px"></div><div class="dust" style="left:399px;top:838px;width:8px;height:8px"></div><div class="dust" style="left:624px;top:681px;width:5px;height:5px"></div><div class="dust" style="left:613px;top:955px;width:12px;height:12px"></div><div class="dust" style="left:286px;top:703px;width:9px;height:9px"></div><div class="dust" style="left:580px;top:795px;width:6px;height:6px"></div><div class="dust" style="left:490px;top:847px;width:13px;height:13px"></div><div class="dust" style="left:523px;top:712px;width:10px;height:10px"></div><div class="dust" style="left:679px;top:877px;width:7px;height:7px"></div><div class="dust" style="left:312px;top:806px;width:14px;height:14px"></div><div class="dust" style="left:735px;top:672px;width:11px;height:11px"></div><div class="dust" style="left:526px;top:1012px;width:8px;height:8px"></div><div class="dust" style="left:496px;top:765px;width:5px;height:5px"></div><div class="dust" style="left:655px;top:810px;width:12px;height:12px"></div><div class="dust" style="left:406px;top:861px;width:9px;height:9px"></div><div class="dust" style="left:586px;top:665px;width:6px;height:6px"></div><div class="dust" style="left:668px;top:947px;width:13px;height:13px"></div><div class="dust" style="left:250px;top:739px;width:10px;height:10px"></div><div class="dust" style="left:587px;top:786px;width:7px;height:7px"></div><div class="dust" style="left:502px;top:860px;width:14px;height:14px"></div><div class="dust" style="left:491px;top:710px;width:11px;height:11px"></div><div class="dust" style="left:710px;top:859px;width:8px;height:8px"></div><div class="dust" style="left:308px;top:840px;width:5px;height:5px"></div><div class="dust" style="left:695px;top:641px;width:12px;height:12px"></div><div class="dust" style="left:545px;top:822px;width:9px;height:9px"></div><div class="dust" style="left:476px;top:768px;width:6px;height:6px"></div><div class="dust" style="left:667px;top:794px;width:13px;height:13px"></div><div class="dust" style="left:422px;top:884px;width:10px;height:10px"></div><div class="dust" style="left:541px;top:654px;width:7px;height:7px"></div><div class="dust" style="left:720px;top:931px;width:14px;height:14px"></div>
+</div>
+<div id="vignette"></div>
+<div class="brand">ADA ADA SAJA</div>
+<section id="t0" class="clip txt" data-start="0.4" data-duration="4.42" data-track-index="0"><div class="plines"><div class="line">SAMPAI RUMAH JAM TUJUH</div><div class="line acc long">KEPALAMU MASIH DI KANTOR</div></div><div class="sub">You get home at seven. But your head is still at work.</div></section><section id="t1" class="clip txt" data-start="4.87" data-duration="4.76" data-track-index="1"><div class="plines"><div class="line">BADAN DUDUK DI LANTAI</div><div class="line acc">PIKIRAN DI DEPAN BOS</div></div><div class="sub">Your body sits on the floor. Your mind is still facing your boss.</div></section><section id="t2" class="clip txt" data-start="9.68" data-duration="2.85" data-track-index="2"><div class="plines"><div class="line">TADI AKU SALAH</div><div class="line acc">NGOMONG NGGAK, YA?</div></div><div class="sub">&quot;Did I say something wrong today?&quot;</div></section><section id="t3" class="clip txt" data-start="12.58" data-duration="2.98" data-track-index="3"><div class="plines"><div class="line">BESOK KERJAAN ITU</div><div class="line acc">BERES NGGAK, YA?</div></div><div class="sub">&quot;Will that job be done tomorrow?&quot;</div></section><section id="t4" class="clip txt" data-start="15.61" data-duration="4.76" data-track-index="4"><div class="plines"><div class="line">MAKAN NGGAK KERASA</div><div class="line acc">CUMA ANGGUK-ANGGUK</div></div><div class="sub">Dinner has no taste. Your kid talks, you just nod.</div></section><section id="t5" class="clip txt" data-start="20.43" data-duration="4.98" data-track-index="5"><div class="plines"><div class="line">PULANG BUAT ISTIRAHAT</div><div class="line acc">BUKAN LEMBUR DI KEPALA</div></div><div class="sub">You came home to rest. Not to work overtime in your head.</div></section><section id="t6" class="clip txt" data-start="25.46" data-duration="6.16" data-track-index="6"><div class="plines"><div class="line">CAPEK BUKAN CUMA BADAN</div><div class="line acc long">KEPALA TAK PERNAH PULANG</div></div><div class="sub">Tired is not just about the body. A head that never comes home is tired too.</div></section><section id="t7" class="clip txt" data-start="31.66" data-duration="5.46" data-track-index="7"><div class="plines"><div class="line">SATU HAL KECIL</div><div class="line acc long">TARUH HP-NYA, TARIK NAPAS</div></div><div class="sub">Tonight, try one small thing. Put the phone down. Breathe.</div></section><section id="t8" class="clip txt" data-start="37.17" data-duration="5.24" data-track-index="8"><div class="plines"><div class="line">BESOK BIAR BESOK</div><div class="line acc long">MALAM INI PULANG BENERAN</div></div><div class="sub">Let tomorrow worry about tomorrow&#x27;s work. Tonight, really come home.</div></section><section id="t9" class="clip txt" data-start="42.47" data-duration="4.33" data-track-index="9"><div class="plines"><div class="line">KEPALAMU JUGA SERING</div><div class="line acc">KETINGGALAN DI KANTOR?</div></div><div class="sub">Do you also come home while your head stays at work?</div></section>
+<audio id="vo" src="vo.mp3" data-start="0" data-duration="47.95"
+       data-track-index="40" data-has-audio="true"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+const S = [0.4, 4.87, 9.68, 12.58, 15.61, 20.43, 25.46, 31.66, 37.17, 42.47], E = [4.37, 9.18, 12.08, 15.11, 19.92, 24.96, 31.17, 36.67, 41.96, 46.35], TOTAL = 47.95;
+const PD = [[131, -190, 0.0], [-145, -231, 0.09], [83, -272, 0.18], [23, -313, 0.27], [-117, -354, 0.36], [149, -395, 0.45], [-103, -436, 0.54], [3, -197, 0.63], [98, -238, 0.0], [-149, -279, 0.09], [120, -320, 0.18], [-29, -361, 0.27], [-77, -402, 0.36], [144, -443, 0.45], [-134, -204, 0.54], [54, -245, 0.63], [54, -286, 0.0], [-134, -327, 0.09], [144, -368, 0.18], [-77, -409, 0.27], [-29, -450, 0.36], [120, -211, 0.45], [-149, -252, 0.54], [99, -293, 0.63], [3, -334, 0.0], [-103, -375, 0.09], [149, -416, 0.18], [-117, -457, 0.27], [23, -218, 0.36], [83, -259, 0.45], [-145, -300, 0.54], [131, -341, 0.63], [-48, -382, 0.0], [-60, -423, 0.09], [137, -464, 0.18], [-142, -225, 0.27], [72, -266, 0.36], [35, -307, 0.45]];
+
+/* kinetic Indonesian text + small English subtitle, per sentence */
+S.forEach((st, i) => {
+  const en = E[i] + 0.45;
+  tl.fromTo("#t"+i, {opacity:0}, {opacity:1, duration:.22}, st);
+  tl.to("#t"+i, {opacity:0, duration:.22}, en - .22);
+  tl.fromTo("#t"+i+" .line", {y:44, opacity:0},
+    {y:0, opacity:1, duration:.62, ease:"back.out(1.7)", stagger:.3}, st + .05);
+  tl.fromTo("#t"+i+" .sub", {y:30, opacity:0},
+    {y:0, opacity:1, duration:.5, ease:"power3.out"}, st + .2);
+});
+
+/* camera: very slow continuous drift / push-in, never static */
+tl.fromTo("#cam", {scale:1.035, x:14, y:6},
+  {scale:1.065, x:-8, y:-10, duration:16, ease:"sine.inOut"}, 0);
+tl.to("#cam", {scale:1.095, x:10, y:-24, duration:16, ease:"sine.inOut"}, 16);
+tl.to("#cam", {scale:1.115, x:-12, y:-34, duration:TOTAL-32, ease:"sine.inOut"}, 32);
+
+/* ---- walk home (sentence 1): parallax layers, lights come on one by one ---- */
+const WALK = S[1] + 0.5;
+tl.to("#far",  {x:-150, duration:WALK, ease:"none"}, 0);
+tl.to("#mid",  {x:-230, duration:WALK, ease:"none"}, 0);
+tl.to("#near", {x:-640, duration:WALK, ease:"none"}, 0);
+tl.to(".cloud", {x:-90, duration:WALK, ease:"none", stagger:.4}, 0);
+tl.to("#sun", {y:150, duration:WALK, ease:"sine.in"}, 0);
+tl.to("#sunGlow", {y:140, opacity:.75, duration:WALK, ease:"sine.in"}, 0);
+tl.to("#dusk", {opacity:.55, duration:WALK, ease:"sine.inOut"}, 0);
+tl.to(".star", {opacity:.85, duration:2.6, ease:"sine.inOut", stagger:.05}, 1.6);
+tl.to(".winF", {backgroundColor:"#ffd97a",
+  boxShadow:"0 0 30px rgba(255,205,100,.9)", duration:.5, stagger:.42}, .7);
+tl.to(".winM", {backgroundColor:"#ffcf72",
+  boxShadow:"0 0 38px rgba(255,205,100,.95)", duration:.5, stagger:.55}, 1.1);
+tl.to(".lampGlow", {opacity:1, duration:.6, stagger:.8}, 1.5);
+for (let i = 0; i < 3; i++) {
+  tl.fromTo("#bird"+i, {x:1160, y:400+i*74, opacity:0, scale:.85+i*.14},
+    {x:-260, y:300+i*64, opacity:.9, duration:5.4, ease:"none"}, .3 + i*.55);
+  tl.to("#bird"+i, {scaleY:.6, duration:.26, ease:"sine.inOut", yoyo:true, repeat:18}, .3 + i*.55);
+}
+/* walker: bob + simple alternating legs + bag swing. Nothing else. */
+const CYC = .72, REPS = Math.ceil(WALK / CYC);
+tl.to("#walker", {y:-10, duration:CYC/2, ease:"sine.inOut", yoyo:true, repeat:REPS*2}, 0);
+tl.to("#walker", {x:56, duration:WALK, ease:"sine.inOut"}, 0);
+tl.fromTo("#legNear", {rotation:-14}, {rotation:14, transformOrigin:"262px 378px",
+  duration:CYC, ease:"sine.inOut", yoyo:true, repeat:REPS}, 0);
+tl.fromTo("#legFar", {rotation:14}, {rotation:-14, transformOrigin:"222px 372px",
+  duration:CYC, ease:"sine.inOut", yoyo:true, repeat:REPS}, 0);
+tl.fromTo("#armNear", {rotation:9}, {rotation:-9, transformOrigin:"272px 242px",
+  duration:CYC, ease:"sine.inOut", yoyo:true, repeat:REPS}, 0);
+tl.fromTo("#armFar", {rotation:-9}, {rotation:9, transformOrigin:"296px 238px",
+  duration:CYC, ease:"sine.inOut", yoyo:true, repeat:REPS}, 0);
+tl.fromTo("#bag", {rotation:-5}, {rotation:6, transformOrigin:"288px 214px",
+  duration:CYC, ease:"sine.inOut", yoyo:true, repeat:REPS}, .13);
+tl.fromTo("#whead", {rotation:9, y:8}, {rotation:15, y:18, transformOrigin:"300px 196px",
+  duration:2.6, ease:"power2.out"}, .5);
+
+/* ---- arrive: crossfade to the quiet room, he sits (sentence 2) ---- */
+tl.to("#room", {opacity:1, duration:1.15, ease:"power2.inOut"}, S[1] - .6);
+tl.to("#walker", {opacity:0, x:150, duration:.8, ease:"power2.in"}, S[1] - .6);
+tl.fromTo("#sitter", {opacity:0, y:70}, {opacity:1, y:0, duration:.9, ease:"power3.out"}, S[1] - .05);
+/* breathing, the whole time he sits */
+tl.to("#sBreath", {scaleY:1.016, transformOrigin:"280px 530px",
+  duration:2.05, ease:"sine.inOut", yoyo:true, repeat:22}, S[1] + .7);
+/* hanging lamp sways a breath; window dusk deepens, stars come out */
+tl.to("#hanglamp", {rotation:1.3, transformOrigin:"85px 0px",
+  duration:3.1, ease:"sine.inOut", yoyo:true, repeat:14}, S[1]);
+tl.to("#lampCone", {opacity:.15, duration:3.1, ease:"sine.inOut", yoyo:true, repeat:14}, S[1]);
+tl.to("#winSun", {y:64, duration:TOTAL - S[1], ease:"sine.inOut"}, S[1]);
+tl.to(".wstar", {opacity:.9, duration:6, ease:"sine.inOut", stagger:.22}, S[3]);
+tl.to("#winLight", {opacity:.1, duration:14, ease:"sine.inOut"}, S[4]);
+
+/* head bows under the weight, in two slow stages */
+tl.fromTo("#sHead", {rotation:6, y:12}, {rotation:11, y:24, transformOrigin:"280px 214px",
+  duration:2.2, ease:"power2.out"}, S[1] + .8);
+tl.to("#sHead", {rotation:16, y:40, duration:3.2, ease:"power2.out"}, S[5] + .6);
+tl.to("#sPress", {scaleY:.968, transformOrigin:"280px 490px",
+  duration:3.2, ease:"power2.out"}, S[5] + .6);
+
+/* ---- thought bubbles: grow slowly above his head ---- */
+function bubbleIn(sel, at) {
+  tl.fromTo(sel, {opacity:0, scale:.45, y:60},
+    {opacity:1, scale:.92, y:0, duration:.8, ease:"back.out(1.8)"}, at);
+  tl.to(sel, {scale:1.1, y:30, duration:11, ease:"sine.inOut"}, at + .8);
+  tl.to(sel, {rotation:1.4, duration:2.6, ease:"sine.inOut", yoyo:true, repeat:12}, at + .8);
+}
+bubbleIn("#bub1", S[2] + .25);   /* deadline */
+bubbleIn("#bub2", S[3] + .25);   /* bos */
+bubbleIn("#bub3", S[5] + .35);   /* besok */
+
+/* ---- sentence 5: plate, steam, kid beside him, he only nods ---- */
+tl.fromTo("#plate", {opacity:0, y:44}, {opacity:1, y:0, duration:.6, ease:"power3.out"}, S[4] + .2);
+tl.fromTo(".steam", {opacity:0, y:22}, {opacity:.85, y:-58, duration:1.9,
+  ease:"sine.out", stagger:.35, repeat:1}, S[4] + .55);
+tl.fromTo("#kid", {opacity:0, x:120}, {opacity:1, x:0, duration:.75, ease:"power3.out"}, S[4] + 1.45);
+tl.to("#kid", {y:-13, duration:.46, ease:"sine.inOut", yoyo:true, repeat:7}, S[4] + 1.95);
+tl.to("#kArm", {rotation:-17, transformOrigin:"168px 214px",
+  duration:.46, ease:"sine.inOut", yoyo:true, repeat:7}, S[4] + 1.95);
+tl.to("#kHead", {rotation:-5, transformOrigin:"130px 158px",
+  duration:.58, ease:"sine.inOut", yoyo:true, repeat:5}, S[4] + 1.95);
+tl.to("#sHead", {rotation:20, duration:.52, ease:"sine.inOut", yoyo:true, repeat:3}, S[4] + 2.3);
+tl.to("#kid", {opacity:0, x:110, duration:.85, ease:"power2.in"}, S[5] + .25);
+tl.to("#plate", {opacity:0, y:36, duration:.75, ease:"power2.in"}, S[5] + .45);
+tl.to(".steam", {opacity:0, duration:.5}, S[5] + .35);
+
+/* ---- sentence 8: phone goes down, bubbles dissolve into light ---- */
+tl.fromTo("#phone", {opacity:0, y:-190, rotation:-12},
+  {opacity:1, y:0, rotation:7, duration:.85, ease:"power2.out"}, S[7] + 1.55);
+tl.to("#phoneScreen", {opacity:.14, duration:.9, ease:"power1.inOut"}, S[7] + 2.55);
+tl.to("#bub1", {scale:1.34, opacity:0, y:-16, duration:.85, ease:"power2.out"}, S[7] + 2.85);
+tl.to("#bub2", {scale:1.36, opacity:0, y:-16, duration:.85, ease:"power2.out"}, S[7] + 3.25);
+tl.to("#bub3", {scale:1.32, opacity:0, y:-16, duration:.85, ease:"power2.out"}, S[7] + 3.65);
+document.querySelectorAll(".dust").forEach((el, i) => {
+  const d = PD[i];
+  tl.fromTo(el, {opacity:0, scale:.35, x:0, y:0},
+    {opacity:1, scale:1.35, x:d[0], y:d[1], duration:3.1, ease:"power1.out"},
+    S[7] + 3.0 + d[2]);
+  tl.to(el, {x:d[0] + (i % 2 ? 40 : -40), y:d[1] - 130, opacity:0,
+    duration:2.6, ease:"sine.inOut"}, S[7] + 6.0 + d[2]);
+});
+/* release: head lifts, body un-presses, one deep breath, lamp warms */
+tl.to("#sHead", {rotation:-2, y:-8, duration:1.5, ease:"sine.inOut"}, S[7] + 3.3);
+tl.to("#sHead", {rotation:0, y:0, duration:1.1, ease:"sine.inOut"}, S[8] + .7);
+tl.to("#sPress", {scaleY:1.008, duration:1.6, ease:"sine.inOut"}, S[7] + 3.3);
+tl.to("#sPress", {scaleY:1, duration:1.1, ease:"sine.inOut"}, S[8] + .8);
+tl.to("#sBreath", {scaleY:1.042, duration:1.7, ease:"sine.inOut", yoyo:true, repeat:1}, S[7] + 3.7);
+tl.to("#lampBulb", {scale:1.14, duration:2.4, ease:"sine.inOut", yoyo:true, repeat:1}, S[8]);
+tl.to("#lampCone", {opacity:.2, duration:2.4, ease:"sine.inOut", yoyo:true, repeat:1}, S[8]);
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script></body></html>
